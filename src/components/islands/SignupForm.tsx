@@ -10,6 +10,7 @@ type FormData = {
 };
 
 type FormErrors = Partial<Record<keyof FormData, string>>;
+type TrackingContact = Pick<FormData, 'name' | 'email' | 'phone'>;
 
 const formatPhone = (value: string): string => {
   const numbers = value.replace(/\D/g, '');
@@ -69,8 +70,8 @@ declare global {
   interface Window {
     lojivaTrack?: {
       ctaClick: (label: string) => void;
-      signupStart: () => void;
-      leadSubmit: () => void;
+      signupStart: (customer: TrackingContact) => void;
+      leadSubmit: (customer: TrackingContact) => void;
       whatsappClick: () => void;
     };
   }
@@ -156,7 +157,7 @@ export default function SignupForm() {
 
       setPendingPayload(payload);
       setStep('verify');
-      window.lojivaTrack?.signupStart();
+      window.lojivaTrack?.signupStart({ name: formData.name, email: formData.email, phone: formData.phone });
     } catch (err) {
       setFormError(err instanceof Error ? err.message : 'Erro inesperado. Tente novamente.');
     } finally {
@@ -191,7 +192,11 @@ export default function SignupForm() {
       }
 
       setStep('done');
-      window.lojivaTrack?.leadSubmit();
+      window.lojivaTrack?.leadSubmit({
+        name: String(pendingPayload.name),
+        email: String(pendingPayload.email),
+        phone: String(pendingPayload.phone),
+      });
       window.setTimeout(() => {
         window.location.href = `${LOGIN_URL}/login?email=${encodeURIComponent(String(pendingPayload.email))}`;
       }, 1500);

@@ -19,6 +19,22 @@ const CLARITY_ID = 'xiphgefdec';
 </script>
 
 <script is:inline define:vars={{ META_PIXEL_ID }}>
+  const cookie = (name) => document.cookie.split('; ').find((part) => part.startsWith(`${name}=`))?.slice(name.length + 1);
+  const setCookie = (name, value, maxAge) => {
+    document.cookie = `${name}=${encodeURIComponent(value)}; Max-Age=${maxAge}; Path=/; Domain=.lojiva.com.br; SameSite=Lax; Secure`;
+  };
+  const readCookie = (name) => {
+    const value = cookie(name);
+    return value ? decodeURIComponent(value) : undefined;
+  };
+  const fbclid = new URLSearchParams(location.search).get('fbclid');
+  if (fbclid) setCookie('_fbc', `fb.1.${Date.now()}.${fbclid}`, 90 * 24 * 60 * 60);
+  const fbc = readCookie('_fbc') || (fbclid ? `fb.1.${Date.now()}.${fbclid}` : undefined);
+  const visitorId = readCookie('lj_vid') || crypto.randomUUID();
+  if (!readCookie('lj_vid')) setCookie('lj_vid', visitorId, 365 * 24 * 60 * 60);
+  const fbp = readCookie('_fbp') || `fb.1.${Date.now()}.${Math.floor(Math.random() * 1e10)}`;
+  if (!readCookie('_fbp')) setCookie('_fbp', fbp, 90 * 24 * 60 * 60);
+
   !(function (f, b, e, v, n, t, s) {
     if (f.fbq) return;
     n = f.fbq = function () {
@@ -35,8 +51,50 @@ const CLARITY_ID = 'xiphgefdec';
     s = b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t, s);
   })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', META_PIXEL_ID);
-  fbq('track', 'PageView');
+  fbq('init', META_PIXEL_ID, { external_id: visitorId });
+
+  const trackMeta = (eventName, details, customer) => {
+    const eventID = crypto.randomUUID();
+    fbq(eventName === 'CTAClick' || eventName === 'WhatsAppClick' ? 'trackCustom' : 'track', eventName, details || {}, { eventID });
+    let saved = {};
+    try { saved = JSON.parse(sessionStorage.getItem('lj_meta_contact') || '{}'); } catch { /* Storage indisponível. */ }
+    const body = JSON.stringify({
+      event_name: eventName,
+      event_id: eventID,
+      event_source_url: location.href,
+      fbp: readCookie('_fbp') || fbp,
+      fbc,
+      external_id: visitorId,
+      ...saved,
+      ...customer,
+    });
+    try {
+      fetch('/api/meta-event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true })
+        .catch(() => {});
+    } catch { /* Falha de rastreamento não interfere na navegação. */ }
+  };
+  trackMeta('PageView');
+
+  // Helpers de evento reaproveitáveis por qualquer CTA/formulário do site.
+  window.lojivaTrack = {
+    ctaClick(label) {
+      window.gtag?.('event', 'cta_click', { cta_label: label });
+      trackMeta('CTAClick', { label });
+    },
+    signupStart(customer) {
+      window.gtag?.('event', 'sign_up_start');
+      try { sessionStorage.setItem('lj_meta_contact', JSON.stringify({ email: customer.email, phone: customer.phone })); } catch { /* Storage indisponível. */ }
+      trackMeta('InitiateCheckout', undefined, customer);
+    },
+    leadSubmit(customer) {
+      window.gtag?.('event', 'generate_lead');
+      trackMeta('Lead', undefined, customer);
+    },
+    whatsappClick() {
+      window.gtag?.('event', 'whatsapp_click');
+      trackMeta('WhatsAppClick');
+    },
+  };
 </script>
 
 <script is:inline define:vars={{ CLARITY_ID }}>
@@ -57,23 +115,4 @@ const CLARITY_ID = 'xiphgefdec';
   } catch {
     // Acesso direto não tem referrer.
   }
-  // Helpers de evento reaproveitáveis por qualquer CTA/formulário do site.
-  window.lojivaTrack = {
-    ctaClick(label) {
-      window.gtag?.('event', 'cta_click', { cta_label: label });
-      window.fbq?.('trackCustom', 'CTAClick', { label });
-    },
-    signupStart() {
-      window.gtag?.('event', 'sign_up_start');
-      window.fbq?.('track', 'InitiateCheckout');
-    },
-    leadSubmit() {
-      window.gtag?.('event', 'generate_lead');
-      window.fbq?.('track', 'Lead');
-    },
-    whatsappClick() {
-      window.gtag?.('event', 'whatsapp_click');
-      window.fbq?.('trackCustom', 'WhatsAppClick');
-    },
-  };
 </script>
