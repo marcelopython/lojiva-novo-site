@@ -1,32 +1,50 @@
 ---
-title: "Lojiva Connect: catálogo compartilhado entre lojas"
-description: "Conecte lojas parceiras, compartilhe itens, mapeie produtos e acompanhe solicitações de abastecimento na Lojiva."
-updatedAt: 2026-11-08
+title: "Lojiva Connect: catálogo e estoque entre lojas"
+description: "Conecte contas da Lojiva, compartilhe produtos, mantenha o estoque vinculado ao fornecedor e acompanhe solicitações de abastecimento."
+updatedAt: 2026-12-08
 relatedFeatures: ["controle-de-estoque", "fornecedores"]
 relatedSegments: ["varejo-multicanal", "atacado-e-representantes"]
 relatedGuides: []
 relatedGlossary: []
 faq:
   - question: "O que posso fazer no Lojiva Connect?"
-    answer: "A tela ativa reúne conexões, catálogo compartilhado, gerenciamento de itens, mapeamentos e solicitações de abastecimento."
+    answer: "A tela reúne conexões, catálogo compartilhado, gerenciamento de itens, mapeamentos e solicitações de abastecimento."
   - question: "Uma loja parceira vê todos os meus produtos?"
     answer: "Não necessariamente. A área Gerenciar compartilhamento permite definir os itens oferecidos a parceiros."
   - question: "Como relaciono um item parceiro ao meu cadastro?"
     answer: "A aba Mapeamentos permite vincular itens compartilhados a produtos locais."
+  - question: "O estoque sincroniza entre as contas?"
+    answer: "Sim, nos produtos trazidos por Copiar todos os produtos. O saldo na conta que recebe acompanha o disponível na fornecedora, conforme a cota e a margem de segurança definidas."
+  - question: "Preciso aprovar cada solicitação de abastecimento?"
+    answer: "Não necessariamente. A fornecedora pode ligar a aprovação automática em cada conexão. Sem saldo suficiente, a solicitação fica pendente para análise."
 ---
 
 ## O que é o Lojiva Connect
 
-É uma área de conexão entre empresas que usam a Lojiva para consultar itens compartilhados e organizar solicitações de abastecimento entre parceiros.
+É uma área de conexão entre empresas que usam a Lojiva para compartilhar produtos, trabalhar com o estoque da fornecedora e organizar solicitações de abastecimento. Serve para lojas parceiras ou para contas diferentes do mesmo negócio.
 
 ## Como funciona na Lojiva
 
-A tela ativa separa **Conexões**, **Catálogo compartilhado**, **Gerenciar compartilhamento**, **Mapeamentos** e **Solicitações de abastecimento**. Primeiro, estabeleça uma conexão com a loja parceira. Quem fornece define quais itens compartilha; quem consulta pode mapear o item parceiro para um produto local e acompanhar solicitações. O controle de [estoque](/recursos/controle-de-estoque) da loja continua sendo o registro da disponibilidade própria.
+A tela separa **Conexões**, **Catálogo compartilhado**, **Gerenciar compartilhamento**, **Mapeamentos** e **Solicitações de abastecimento**. Primeiro, estabeleça uma conexão com a loja parceira. Quem fornece define quais itens compartilha; quem consulta pode mapear o item parceiro para um produto local e acompanhar solicitações.
+
+## Estoque único entre contas
+
+A fornecedora pode **compartilhar todos os produtos ativos** de uma vez, com o estoque inteiro ou uma cota por item, e definir uma margem de segurança. A outra conta usa **Copiar todos os produtos**: os itens são criados ou vinculados pelo SKU, e o [estoque](/recursos/controle-de-estoque) deles passa a acompanhar o saldo disponível na fornecedora.
+
+- **O que sincroniza:** o saldo dos produtos copiados, descontadas a margem de segurança e as solicitações pendentes;
+- **O que não sincroniza:** nome, preço e fotos são copiados uma vez e não acompanham mudanças posteriores;
+- **Produtos novos:** o que a fornecedora cadastrar depois precisa ser compartilhado e copiado.
+
+## Aprovação automática por conexão
+
+Em cada conexão, a fornecedora pode ligar **Aprovar fornecimento automaticamente**. A venda confirmada na outra conta gera a solicitação já aprovada e baixa o estoque da fornecedora. Se não houver saldo suficiente, a solicitação fica pendente. Com a opção desligada, a aprovação é manual.
 
 ## Para quem é
 
-Empresas que trabalham com lojas parceiras e precisam organizar a visibilidade de itens e pedidos de abastecimento dentro do ecossistema Lojiva.
+Empresas que trabalham com lojas parceiras ou mantêm mais de uma conta na Lojiva e querem vender a partir do estoque de uma delas.
 
 ## Limitações
 
-O acesso exige `lojivaConnect.read` e a participação de uma empresa parceira. Cada conexão e compartilhamento depende da aprovação e configuração pertinentes. Os números de uma antiga tela demonstrativa não representam dados reais; nenhum volume ou sincronização automática é prometido aqui.
+O acesso exige `lojivaConnect.read` e a participação de uma empresa parceira. Cada conexão e compartilhamento depende da aprovação e configuração pertinentes. Kits não são copiados, e variações sem correspondência ficam de fora; o resumo da cópia mostra o motivo.
+
+Nos produtos vinculados pelo SKU, o saldo local passa a ser o da fornecedora, e um ajuste manual é substituído na próxima sincronização. Se a conexão for cancelada ou bloqueada, o saldo sincronizado vai a zero.

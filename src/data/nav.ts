@@ -72,6 +72,8 @@ export const INTEGRACOES_MENU: NavGroup = {
     { label: 'Nuvemshop', href: '/integracoes/nuvemshop' },
     { label: 'Correios', href: '/integracoes/correios' },
     { label: 'SuperFrete', href: '/integracoes/superfrete' },
+    { label: 'Frenet', href: '/integracoes/frenet' },
+    { label: 'FreteQ', href: '/integracoes/freteq' },
     { label: 'Ver todas as integrações', href: '/integracoes' },
   ],
 };

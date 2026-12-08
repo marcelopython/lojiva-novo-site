@@ -1,7 +1,7 @@
 ---
 title: "Fiscal: NF-e e NFC-e"
 description: "Emissão fiscal na Lojiva: NF-e e NFC-e direto do PDV ou do módulo fiscal, com certificado digital A1."
-updatedAt: 2026-11-08
+updatedAt: 2026-12-08
 planMinimo: "Elite (ou plano de nota fiscal avulso)"
 relatedFeatures: ["pdv", "financeiro", "trocas-e-devolucoes", "nfs-e"]
 relatedSegments: ["varejo-multicanal"]
@@ -16,6 +16,8 @@ faq:
     answer: "Sim, é possível configurar emissão fiscal automática de NF-e ou NFC-e assim que um pagamento é confirmado no PDV."
   - question: "A emissão de nota fiscal está incluída no plano principal?"
     answer: "A emissão fiscal está disponível a partir do plano Elite, ou pode ser contratada separadamente através de um dos planos de nota fiscal, cobrados por volume de notas emitidas."
+  - question: "Posso duplicar uma nota fiscal?"
+    answer: "Sim, exceto notas de devolução. A cópia nasce como rascunho, sem vínculo com o pedido original, para você revisar antes de emitir."
 ---
 
 import CalloutBox from '@/components/ui/CalloutBox.astro';
@@ -39,9 +41,15 @@ Para NF-e, a série pode ser configurada. Na NFS-e Nacional, a habilitação é 
 
 ## Emissão automática a partir do PDV
 
-É possível configurar a Lojiva para emitir NF-e ou NFC-e automaticamente assim que um pagamento é confirmado no PDV, sem precisar de uma ação manual adicional depois da venda.
+Na venda, o operador escolhe entre NF-e e NFC-e quando as duas estão habilitadas. É possível configurar a Lojiva para emitir NF-e ou NFC-e automaticamente assim que um pagamento é confirmado no PDV, sem precisar de uma ação manual adicional depois da venda.
 
 Essa configuração também acompanha a confirmação do pagamento no **crediário** do PDV. É possível ainda **criar uma nota a partir de um pedido** já registrado.
+
+## Duplicar nota fiscal
+
+Para emitir uma nota parecida com outra, use **Duplicar** na lista ou no detalhe da nota. A Lojiva cria um **rascunho novo** com destinatário, itens, impostos e demais dados e abre a edição para revisão. A função vale para NF-e, NFC-e e NFS-e, em qualquer status.
+
+Número, chave de acesso, protocolo, datas de emissão, PDF e XML não são copiados, nem o vínculo com o pedido. **Notas de devolução não podem ser duplicadas**, porque nascem do fluxo de devolução. É necessária a permissão para criar notas fiscais.
 
 ## Notas recebidas e download em lote
 

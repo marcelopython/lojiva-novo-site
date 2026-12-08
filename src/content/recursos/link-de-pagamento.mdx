@@ -1,20 +1,22 @@
 ---
 title: "Link de pagamento"
 description: "Gere um link de pagamento na Lojiva e receba por Pix, boleto ou cartão parcelado, com página de pagamento própria e cobrança vinculada ao pedido."
-updatedAt: 2026-11-08
+updatedAt: 2026-12-08
 relatedFeatures: ["pdv", "financeiro", "tef-e-maquininha", "catalogo-online", "extrato-e-saques"]
 relatedSegments: ["varejo-multicanal", "atacado-e-representantes"]
 relatedGuides: ["fluxo-de-caixa-para-lojas"]
 relatedGlossary: ["fiado"]
 faq:
   - question: "Quais formas de pagamento o link aceita?"
-    answer: "O link de pagamento aceita Pix, boleto e cartão de crédito (com parcelamento), conforme as opções habilitadas para cada link."
+    answer: "O link de pagamento aceita Pix, boleto e cartão de crédito (com parcelamento), conforme as opções habilitadas para cada link. O cliente também pode dividir a compra entre Pix e cartão ou entre dois cartões."
   - question: "O cliente precisa instalar algo para pagar?"
     answer: "Não. O link abre uma página de pagamento no navegador, onde o cliente escolhe a forma de pagamento e conclui — no caso do Pix, com QR Code e código copia-e-cola; no boleto, com código de barras; no cartão, com parcelamento."
   - question: "Dá para gerar link de pagamento a partir de uma venda no PDV?"
-    answer: "Sim. É possível gerar a cobrança por link a partir do PDV, além de criar links de pagamento avulsos."
+    answer: "Sim. É possível gerar a cobrança por link a partir do PDV, a partir de uma conta a receber em aberto no financeiro, além de criar links de pagamento avulsos."
   - question: "O pagamento pelo link aparece no financeiro da loja?"
     answer: "Sim. A cobrança fica vinculada ao pedido e o recebimento é registrado no financeiro, junto com as demais formas de pagamento."
+  - question: "O que acontece se uma das partes do pagamento dividido não for paga?"
+    answer: "A compra não é concluída. Com dois cartões, se o segundo for recusado, o sistema solicita o estorno do primeiro. Com Pix e cartão, se o Pix expirar sem pagamento, o sistema solicita o estorno do cartão. O prazo para o valor aparecer na fatura depende da operadora do cartão."
 ---
 
 Nem toda venda acontece no balcão. Vendas por WhatsApp, redes sociais ou para clientes de outra cidade precisam de uma forma de cobrar a distância — sem depender de o cliente ter uma maquininha por perto ou de combinar transferência "na confiança". O link de pagamento resolve isso.
@@ -31,9 +33,26 @@ A página de pagamento aceita:
 - **Boleto** — com código de barras e data de vencimento;
 - **Cartão de crédito** — com parcelamento, conforme as opções configuradas para o link.
 
-## Gerar do PDV ou avulso
+## Dois meios na mesma compra
 
-O link de pagamento pode ser gerado de duas formas: como **cobrança avulsa** (um valor solto, sem venda prévia) ou **a partir de uma venda no [PDV](/recursos/pdv)**, para quando o cliente vai pagar a distância um pedido montado no balcão.
+Quando o cartão está habilitado no link, o cliente pode dividir o total entre **dois cartões**. Se o Pix também estiver habilitado, pode combinar **Pix + cartão**. Ele informa o valor de uma parte, e a outra fica com o restante. Cada cartão tem seu próprio parcelamento. O boleto não combina com outro meio.
+
+A compra só é concluída quando as duas partes são pagas:
+
+- **Dois cartões:** se o segundo for recusado, o sistema solicita o estorno do primeiro;
+- **Pix + cartão:** o cartão é cobrado primeiro e, depois de aprovado, o Pix do restante é gerado. Se o Pix expirar sem pagamento, o sistema solicita o estorno do cartão.
+
+O prazo para o estorno aparecer na fatura depende da operadora do cartão.
+
+## Gerar do PDV, de uma conta a receber ou avulso
+
+O link de pagamento pode ser gerado como **cobrança avulsa** (sem venda prévia) ou **a partir de uma venda no [PDV](/recursos/pdv)**, para quando o cliente vai pagar a distância um pedido montado no balcão.
+
+No [financeiro](/recursos/financeiro), uma **conta a receber em aberto** com cliente vinculado também gera link. O valor é o saldo em aberto da conta, e o pagamento confirmado dá baixa nela, sem criar outra venda.
+
+## Aparência da página de pagamento
+
+Na lista de links, escolha entre a aparência **Padrão** e **Escuro**. A escolha vale para os links da empresa e muda só as cores da página, sem alterar o pagamento.
 
 ## Taxas e valor líquido antes de enviar
 
@@ -44,6 +63,10 @@ Há uma página de **ajuda sobre links e taxas dentro do sistema**, com explica�
 ## Vinculado ao pedido e ao financeiro
 
 A cobrança por link fica vinculada ao pedido, e o recebimento entra no [financeiro](/recursos/financeiro) junto com as demais formas de pagamento — sem lançar nada manualmente. Isso mantém o [fluxo de caixa](/guias/fluxo-de-caixa-para-lojas) coerente com o que foi efetivamente recebido.
+
+## Disputas de cartão
+
+Quando um pagamento é contestado, a tela **Operação Comercial > Disputas** mostra o motivo, o valor, o pedido e o prazo de resposta. Enquanto o envio estiver disponível, a loja pode anexar **PDFs** como evidência da venda. O acesso depende de permissão, e o resultado da análise não é decidido pela Lojiva.
 
 ## Link de pagamento e maquininha se complementam
 

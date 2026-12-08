@@ -1,7 +1,7 @@
 ---
 title: "Financeiro"
 description: "Financeiro da Lojiva: contas a pagar e a receber, fluxo de caixa, centros de custo e DRE para saber quanto a loja realmente lucra."
-updatedAt: 2026-11-08
+updatedAt: 2026-12-08
 planMinimo: "Profissional"
 relatedFeatures: ["relatorios-e-dre", "tef-e-maquininha", "link-de-pagamento", "pdv", "representantes-e-comissoes", "calculadora-de-precificacao", "extrato-e-saques", "controle-de-caixa", "fiado-e-crediario", "dashboard-e-visao-executiva"]
 relatedSegments: ["atacado-e-representantes", "varejo-multicanal"]
@@ -14,6 +14,10 @@ faq:
     answer: "Sim. O relatório de DRE (Demonstrativo de Resultado) mostra receita, custo, resultado operacional e margem líquida, com um indicador de confiabilidade dos dados apresentados."
   - question: "O financeiro está disponível em todos os planos?"
     answer: "O financeiro básico está disponível desde o plano Essencial. Recursos como contas a pagar/receber completas, fluxo de caixa e crédito para cliente estão disponíveis a partir do plano Profissional."
+  - question: "Dá para importar o extrato do banco?"
+    answer: "Sim. O financeiro importa CSV da fatura do cartão ou da conta Nubank e arquivos OFX de outros bancos. Você confere as linhas em uma prévia antes de confirmar."
+  - question: "É possível saber quem fez cada lançamento?"
+    answer: "Sim. O detalhe da movimentação mostra quem lançou, deu baixa ou cancelou. A empresa também pode exigir usuário e senha nessas operações."
 ---
 
 Saber se a loja está vendendo é fácil. Saber se a loja está lucrando é outra história — e é aí que a maioria dos lojistas perde o controle, entre produto parado, compra mal feita e preço calculado no feeling. O módulo financeiro da Lojiva existe para tirar essa resposta da intuição.
@@ -28,6 +32,23 @@ O fluxo de caixa mostra a movimentação financeira ao longo do tempo, ajudando 
 
 No dashboard, o card **"Minha carteira"** mostra o saldo do recebedor para acompanhamento rápido. O [relatório de devoluções](/recursos/relatorios-e-dre) em PDF e o consolidado diário de frete com exportação XLSX complementam a conferência dos lançamentos.
 
+## Importar extrato bancário
+
+Em **Financeiro > Importar extrato**, escolha a conta bancária e envie o arquivo. São aceitos:
+
+- **CSV do Nubank**, da fatura do cartão ou do extrato da conta;
+- **OFX**, de qualquer banco.
+
+A prévia permite conferir cada linha e ajustar pessoa, classificação e centro de custo antes de importar. As linhas confirmadas entram como movimentações pagas, e as já importadas são identificadas e não entram de novo.
+
+## Lançar também no caixa
+
+Com o [controle de caixa](/recursos/controle-de-caixa) ativo e um caixa aberto, uma nova conta marcada como paga pode ser lançada também no caixa: a entrada vira suprimento e a saída vira sangria. A opção vem desmarcada.
+
+## Usuário e senha nas operações
+
+Em **Configurações > Financeiro**, a empresa pode exigir usuário e senha para lançar, editar, dar baixa ou cancelar movimentações. Assim, o registro mostra quem fez a operação mesmo em um computador compartilhado. A exigência vem desligada e não se aplica às vendas no PDV.
+
 ## DRE: saber se a loja está lucrando de verdade
 
 O relatório de DRE (Demonstrativo de Resultado do Exercício) calcula receita líquida, lucro bruto, resultado operacional, resultado financeiro e margem líquida — com um selo indicando o nível de confiabilidade dos dados usados no cálculo, para deixar claro quando alguma informação está incompleta.
@@ -35,6 +56,8 @@ O relatório de DRE (Demonstrativo de Resultado do Exercício) calcula receita l
 ## Integração automática com vendas
 
 As vendas feitas no PDV, no catálogo online ou em marketplaces geram lançamentos financeiros automaticamente, incluindo o controle de recebíveis quando o pagamento é feito por cartão através do Smart TEF.
+
+Para cobrar a distância uma conta a receber em aberto, gere um [link de pagamento](/recursos/link-de-pagamento) pela própria conta. O pagamento confirmado dá baixa nela.
 
 ## Crédito para cliente (fiado)
 

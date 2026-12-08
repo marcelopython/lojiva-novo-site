@@ -1,7 +1,7 @@
 ---
 title: "Controle de estoque"
 description: "Estoque da Lojiva: saldo em tempo real, alertas de estoque baixo, transferência entre lojas e movimentação auditável."
-updatedAt: 2026-11-08
+updatedAt: 2026-12-08
 relatedFeatures: ["grade-cor-e-tamanho", "multi-loja", "compras-e-xml", "pdv", "catalogo-online", "produto-kit", "consignado", "etiquetas-codigo-de-barras", "fornecedores", "logistica-de-pedidos", "anuncios-shopee-nuvemshop", "lojiva-connect", "dashboard-e-visao-executiva"]
 relatedSegments: ["loja-de-roupas-e-moda", "varejo-multicanal", "atacado-e-representantes"]
 relatedGuides: ["estoque-por-cor-e-tamanho", "como-controlar-estoque-de-loja-de-roupas"]
@@ -13,6 +13,10 @@ faq:
     answer: "Sim. A Lojiva suporta múltiplos locais de estoque por empresa, com transferência de produtos entre eles."
   - question: "Como sei quando um produto está prestes a acabar?"
     answer: "Cada produto (ou variação, no caso de grade) pode ter um estoque mínimo configurado. Quando o saldo disponível chega perto ou abaixo desse mínimo, o produto aparece como estoque baixo nos relatórios e no dashboard."
+  - question: "Dá para duplicar um produto?"
+    answer: "Sim. A cópia leva dados, variações, preços por quantidade e fornecedores, com SKU novo e estoque zerado. Imagens e códigos de barras não são copiados."
+  - question: "Posso desligar o controle de estoque de todos os produtos?"
+    answer: "Sim. A aba Estoque ativa ou desativa o controle de todos os produtos de uma vez. Os saldos ficam guardados."
 ---
 
 Controlar estoque sem sistema — em planilha ou de cabeça — costuma gerar dois problemas: vender um produto que já acabou, ou deixar de comprar reposição porque ninguém percebeu que o estoque estava baixo. O módulo de estoque da Lojiva existe para eliminar os dois.
@@ -36,6 +40,14 @@ Toda entrada, saída ou ajuste de estoque fica registrada como uma movimentaçã
 Na tela de movimentação, a **bipagem contínua** permite ler códigos de barras em sequência. Um som diferente sinaliza quando o produto foi encontrado ou não, e a movimentação pode reunir **várias variações de uma vez**.
 
 Quando a loja vende um [kit](/recursos/produto-kit), o saldo baixado é o dos componentes conforme a composição do conjunto.
+
+## Duplicar produto
+
+Para cadastrar um item parecido, use **Duplicar** na lista ou no detalhe do produto. A cópia leva os dados do cadastro, inclusive os fiscais, as variações, os preços por quantidade e os fornecedores. Ela nasce com **SKU novo e estoque zerado**, sem imagens nem código de barras, e abre direto na edição.
+
+## Ativar ou desativar o controle em massa
+
+Na aba **Estoque**, é possível **ativar ou desativar o controle de estoque de todos os produtos** da empresa. Antes de confirmar, a tela mostra quantos produtos serão alterados. Com o controle desativado, os produtos são vendidos sem checar saldo; os saldos ficam guardados e voltam a valer quando o controle é reativado.
 
 ## Inventário (contagem de estoque)
 

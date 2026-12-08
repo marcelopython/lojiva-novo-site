@@ -1,18 +1,22 @@
 ---
-title: "Logística de pedidos: embalar, coletar e enviar"
-description: "Acompanhe embalagem, coletas e envios de pedidos na Lojiva, com status e PDF do pedido."
-updatedAt: 2026-11-08
+title: "Logística de pedidos: embalar, expedir e enviar"
+description: "Acompanhe embalagem, expedição, coletas e envios de pedidos na Lojiva, com leitura de código de barras e PDF do pedido."
+updatedAt: 2026-12-08
 relatedFeatures: ["controle-de-estoque"]
 relatedSegments: ["varejo-multicanal"]
 relatedGuides: []
 relatedGlossary: []
 faq:
   - question: "Quais etapas da logística aparecem na Lojiva?"
-    answer: "A tela Logística separa as abas Embalar, Coletas e Envios, conforme a permissão do usuário."
+    answer: "A tela Logística separa as abas Embalar, Expedição, Coletas e Envios, conforme a permissão do usuário."
   - question: "Posso baixar os dados do pedido?"
-    answer: "Sim. A operação de embalagem oferece download do PDF do pedido."
+    answer: "Sim. A operação de embalagem oferece download do PDF do pedido, com o código de barras usado na aba Expedição."
   - question: "As etiquetas de frete têm status?"
     answer: "Sim. A tela de Envios diferencia status como novo, etiqueta gerada, cancelado, sem créditos e erro."
+  - question: "Como confirmo a embalagem pelo código de barras?"
+    answer: "Na aba Expedição, leia o código do PDF de embalagem, confira o resumo e confirme. O pedido passa para o status Embalado."
+  - question: "Posso colocar imagens no PDF do pedido?"
+    answer: "Sim. No detalhe do pedido ou do orçamento, adicione até 10 imagens e escolha quais aparecem no PDF."
 ---
 
 ## O que é logística de pedidos
@@ -21,7 +25,17 @@ faq:
 
 ## Como funciona na Lojiva
 
-Em **Logística**, use as abas **Embalar**, **Coletas** e **Envios**. A tela apresenta estados como **para embalar**, **para coletar** e **finalizado**, conforme a etapa. Na preparação, é possível baixar o PDF do pedido. Em envios com etiqueta, consulte o status da emissão e use as integrações disponíveis, como [Correios](/integracoes/correios) e [SuperFrete](/integracoes/superfrete), conforme a configuração da loja.
+Em **Logística**, use as abas **Embalar**, **Expedição**, **Coletas** e **Envios**. A tela apresenta estados como **para embalar**, **para coletar** e **finalizado**, conforme a etapa. Na preparação, é possível baixar o PDF do pedido. Em envios com etiqueta, consulte o status da emissão e use as integrações disponíveis, como [Correios](/integracoes/correios), [SuperFrete](/integracoes/superfrete), [Frenet](/integracoes/frenet) e [FreteQ](/integracoes/freteq), conforme a configuração da loja.
+
+## Expedição com código de barras
+
+O PDF baixado na aba Embalar traz o **código de barras do pedido**. Na aba **Expedição**, leia esse código ou digite o número, confira cliente, itens e rastreio e confirme a embalagem. O pedido passa para o status **Embalado**, e a tela lista os pedidos confirmados na sessão.
+
+Pedidos cancelados, devolvidos, enviados, finalizados ou já embalados são bloqueados com um aviso.
+
+## Imagens no pedido e no PDF
+
+No detalhe do pedido ou do orçamento, adicione até **10 imagens** em JPG, PNG ou WebP, com até 5 MB cada e legenda opcional. Cada imagem tem a opção **Mostrar no PDF**; as marcadas saem no final do PDF do pedido ou do orçamento.
 
 ## Para quem é
 
@@ -29,4 +43,4 @@ Operações que separam pedidos para retirada, coleta ou entrega e precisam sabe
 
 ## Limitações
 
-As abas exigem permissões distintas de embalagem, coleta e frete. Serviços de transporte e etiquetas dependem da integração configurada e das regras de cada transportadora.
+As abas exigem permissões distintas de embalagem, coleta e frete; Embalar e Expedição usam a mesma permissão. Serviços de transporte e etiquetas dependem da integração configurada e das regras de cada transportadora.

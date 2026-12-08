@@ -1,7 +1,7 @@
 ---
 title: "Controle de caixa: abertura, sangria e fechamento"
 description: "Registre abertura, sangria, suprimento e fechamento do caixa e consulte relatórios em PDF na Lojiva."
-updatedAt: 2026-11-08
+updatedAt: 2026-12-08
 relatedFeatures: ["pdv", "financeiro", "usuarios-e-permissoes"]
 relatedSegments: ["loja-de-roupas-e-moda", "varejo-multicanal"]
 relatedGuides: ["fluxo-de-caixa-para-lojas"]
@@ -13,6 +13,10 @@ faq:
     answer: "Sim. A tela oferece sangria para retirada e suprimento para entrada de valores."
   - question: "Existe relatório para conferir o caixa?"
     answer: "Sim. A tela oferece relatórios em PDF por operador e, com a permissão necessária, relatório geral."
+  - question: "Um lançamento do financeiro pode entrar no caixa?"
+    answer: "Sim. Com um caixa aberto, uma nova conta marcada como paga mostra a opção Lançar também no caixa. A entrada vira suprimento e a saída vira sangria."
+  - question: "Dá para exigir a senha do operador?"
+    answer: "Sim. Quando a empresa ativa a opção em Configurações > Financeiro, abrir, fechar, sangria e suprimento pedem o usuário e a senha de quem está fazendo a operação."
 ---
 
 ## O que é controle de caixa
@@ -22,6 +26,16 @@ faq:
 ## Como funciona na Lojiva
 
 A tela **Caixa** permite abrir um turno, lançar [sangria](/glossario/sangria-de-caixa) quando há retirada de dinheiro e **suprimento** quando há entrada. No fechamento, o operador confere valor esperado, valor contado, diferença e movimentações. É possível filtrar por data e operador e baixar relatórios em PDF, inclusive o relatório geral quando autorizado.
+
+## Lançamentos do financeiro no caixa
+
+Ao criar no [financeiro](/recursos/financeiro) uma conta já paga, marque **Lançar também no caixa** para refletir o valor no seu caixa aberto. A entrada vira suprimento e a saída vira sangria, alterando o saldo esperado. Uma saída maior que esse saldo é recusada.
+
+A opção vale para um lançamento por vez. Cancelar a movimentação estorna o valor do caixa enquanto ele estiver aberto; com o caixa fechado, é preciso reabri-lo antes.
+
+## Operador com senha
+
+A empresa pode ativar **Exigir usuário e senha nas operações financeiras**. Com isso, abertura, sangria, suprimento e fechamento pedem quem está fazendo a operação e a senha dessa pessoa. As vendas no PDV continuam sem essa etapa.
 
 ## Para quem é
 

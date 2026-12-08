@@ -1,7 +1,7 @@
 ---
 title: "PDV"
 description: "PDV da Lojiva: vendas com split de pagamento, cartão, PIX, dinheiro e fiado, cobrança na maquininha e emissão fiscal automática."
-updatedAt: 2026-11-08
+updatedAt: 2026-12-08
 relatedFeatures: ["tef-e-maquininha", "link-de-pagamento", "controle-de-estoque", "financeiro", "fiscal-nfe-nfce", "trocas-e-devolucoes", "controle-de-caixa", "fiado-e-crediario", "etiquetas-codigo-de-barras", "clientes"]
 relatedSegments: ["loja-de-roupas-e-moda", "varejo-multicanal"]
 relatedGuides: ["fluxo-de-caixa-para-lojas"]
@@ -13,6 +13,10 @@ faq:
     answer: "Sim. O PDV permite split de pagamento: uma parte em dinheiro, outra no cartão e outra no PIX, por exemplo, tudo na mesma venda."
   - question: "O PDV emite nota fiscal automaticamente?"
     answer: "É possível configurar emissão fiscal automática de NF-e ou NFC-e assim que o pagamento é confirmado no PDV, quando o plano contratado inclui emissão fiscal."
+  - question: "Dá para vender por peso no PDV?"
+    answer: "Sim. Marque o produto como Vendido por peso no cadastro e informe a quantidade no PDV, como 1,250 kg. O total e a baixa do estoque usam a quantidade fracionada. A venda por peso vale no PDV; o link de pagamento ainda não aceita esses produtos."
+  - question: "O PDV tem um modo para balcão?"
+    answer: "Sim. Em Configurações > PDV, a empresa escolhe entre o layout Padrão e o Balcão, com busca grande, produtos em grade e pagamento em um passo."
 ---
 
 O PDV é a tela onde a maioria das lojas passa a maior parte do dia: é ali que a venda acontece, o pagamento é recebido e o estoque é baixado automaticamente.
@@ -22,6 +26,20 @@ O PDV é a tela onde a maioria das lojas passa a maior parte do dia: é ali que 
 O operador adiciona os produtos à venda (por busca, código de barras ou grade de cor e tamanho), aplica desconto quando necessário e escolhe a forma de pagamento. O PDV aceita **dinheiro, PIX, cartão de crédito, cartão de débito, cheque e fiado (crediário)** na mesma venda, com **split de pagamento** — ou seja, é possível dividir o valor entre mais de uma forma de pagamento em uma única venda.
 
 Quando o pagamento é em cartão, o operador escolhe a maquininha, a bandeira e o número de parcelas. A cobrança pode ser feita direto na maquininha através do [Smart TEF](/recursos/tef-e-maquininha), o sistema de TEF integrado da Lojiva, sem precisar digitar o valor manualmente no equipamento. Para vendas a distância, o PDV também permite gerar um [link de pagamento](/recursos/link-de-pagamento) por Pix, boleto ou cartão.
+
+Com a integração da maquininha ativa, também dá para registrar um Pix recebido fora dela: escolha **Sem maquininha** e use **Pix estático**. Nesse modo, o cartão não aparece entre as formas de pagamento.
+
+## Layout Padrão ou Balcão
+
+Em **Configurações > PDV**, a empresa escolhe o layout que todos os operadores vão usar. O **Balcão** tem busca grande com leitor de código de barras, produtos em grade, cliente opcional e pagamento em um passo. Os atalhos ajudam no ritmo do atendimento: Enter lança o produto, `3*código` lança três unidades e F2 abre e finaliza o pagamento.
+
+Para vendas com representante, frete ou consignado, e para editar um pedido, o Balcão abre o layout padrão.
+
+## Venda por peso
+
+Produtos a granel podem ser marcados como **Vendido por peso** no cadastro, com a unidade tributável, como KG. No PDV, o operador informa a quantidade fracionada, por exemplo **1,250 kg**. O total é calculado pelo preço por unidade de peso, e o estoque baixa a mesma quantidade.
+
+A venda por peso funciona nos dois layouts do PDV. Kits e link de pagamento não aceitam esses produtos, e a devolução ou troca de itens vendidos por peso ainda não está disponível; é possível cancelar a venda inteira.
 
 ## Caixa: abertura, fechamento, sangria e suprimento
 
@@ -33,7 +51,7 @@ Ao vender fiado, o PDV verifica o limite de crédito disponível do cliente e al
 
 ## Cupom, frete e nota fiscal
 
-O PDV aceita cupom de desconto, permite adicionar frete quando a venda inclui entrega, e pode emitir NF-e ou NFC-e automaticamente após a confirmação do pagamento, conforme a [emissão fiscal](/recursos/fiscal-nfe-nfce) configurada para a empresa.
+O PDV aceita cupom de desconto, permite adicionar frete quando a venda inclui entrega, e pode emitir NF-e ou NFC-e automaticamente após a confirmação do pagamento, conforme a [emissão fiscal](/recursos/fiscal-nfe-nfce) configurada para a empresa. Com os dois documentos habilitados, o operador escolhe entre **NF-e e NFC-e** na própria venda, tanto no layout Padrão quanto no Balcão.
 
 ## Para quem o PDV é indicado
 
