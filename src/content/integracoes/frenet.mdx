@@ -1,7 +1,7 @@
 ---
 title: "Frenet"
 description: "Integração da Lojiva com a Frenet para cotar frete no PDV e nas trocas, gerar etiquetas e imprimir em A4 ou A6, sem sair do sistema de gestão."
-updatedAt: 2026-12-08
+updatedAt: 2026-12-14
 categoria: "logistica"
 parceiro: "Frenet"
 relatedFeatures: ["pdv", "trocas-e-devolucoes", "logistica-de-pedidos"]
@@ -15,7 +15,14 @@ faq:
     answer: "Em A4 ou A6 (10x15). Depois de gerar a etiqueta, use Visualizar etiqueta quando for imprimir."
   - question: "Dá para cancelar uma etiqueta da Frenet pela Lojiva?"
     answer: "Sim, enquanto a Frenet permitir o cancelamento do envio."
+  - question: "Onde encontro o token da Frenet?"
+    answer: "No painel da Frenet, abra o menu do usuário no canto superior direito, escolha Dados Cadastrais e copie o Token na seção Chaves de acesso."
 ---
+
+import { Image } from 'astro:assets';
+import frenetPainel from '../../assets/integracoes/frenet/painel.jpg';
+import frenetDadosCadastrais from '../../assets/integracoes/frenet/dados-cadastrais.png';
+import frenetToken from '../../assets/integracoes/frenet/token.jpg';
 
 A Frenet é uma plataforma de cotação e contratação de fretes. A integração com a Lojiva traz a cotação e a geração de etiquetas para dentro das vendas e das trocas da loja.
 
@@ -29,9 +36,29 @@ A Frenet é uma plataforma de cotação e contratação de fretes. A integraçã
 
 ## Como configurar
 
-Em **Integrações > Fretes**, conecte a Frenet com o token da sua própria conta e teste a conexão.
+### 1. Encontre o token na Frenet
 
-No campo **Peso da embalagem (kg)**, informe o peso da caixa que você costuma usar. O padrão é 0,3 kg, e o valor, de 0 a 30 kg, é somado ao pacote na cotação e na etiqueta.
+1. No site da Frenet, clique em **Acessar meu painel** e faça login na sua conta.
+
+<Image src={frenetPainel} alt="Página da Frenet com o botão Acessar meu painel destacado no topo" />
+
+2. No canto superior direito do painel, clique no ícone de usuário e selecione **Dados Cadastrais**.
+
+<Image src={frenetDadosCadastrais} alt="Menu do usuário da Frenet com a opção Dados Cadastrais destacada" />
+
+3. Na seção **Chaves de acesso**, copie o **Token** pelo ícone ao lado do campo e guarde para colar na Lojiva.
+
+<Image src={frenetToken} alt="Seção Chaves de acesso da Frenet com o campo Token e o ícone de copiar destacados" />
+
+### 2. Conecte a Frenet na Lojiva
+
+1. Na Lojiva, abra **Integrações** no menu lateral e selecione a aba **Fretes**. No card **Frenet**, clique em **Conectar**. Depois de conectar, o botão passa a ser **Configurar**, e o card mostra o status **Conectado** ou **Desconectado**.
+2. No modal **Configurar Frenet**, cole o token em **Token da conta Frenet**.
+3. Em **Peso da embalagem (kg)**, informe o peso da caixa que você costuma enviar. O padrão é **0,3 kg**, com valores permitidos de **0 a 30 kg**. Esse peso é somado ao dos produtos na cotação e na etiqueta.
+4. Em **Endereço da empresa**, preencha o endereço de origem com **CEP, Rua, Número, Complemento, Bairro, Cidade e Estado**. O endereço de origem é necessário para concluir a integração.
+5. Clique em **Salvar**. A Lojiva confirma com **“Integração Frenet salva.”**. Abra **Configurar** novamente e clique em **Testar conexão**; se estiver ativa, aparece **“Conexão com a Frenet ativa.”**. Para desfazer a integração, use **Remover** no mesmo modal.
+
+Depois, use a Frenet para cotar frete e gerar etiquetas no **PDV** e nas **trocas**.
 
 ## Outras opções de frete
 
