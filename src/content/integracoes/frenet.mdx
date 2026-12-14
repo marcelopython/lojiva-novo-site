@@ -23,6 +23,8 @@ import { Image } from 'astro:assets';
 import frenetPainel from '../../assets/integracoes/frenet/painel.jpg';
 import frenetDadosCadastrais from '../../assets/integracoes/frenet/dados-cadastrais.png';
 import frenetToken from '../../assets/integracoes/frenet/token.jpg';
+import lojivaIntegracoesFretes from '../../assets/integracoes/frenet/lojiva-integracoes-fretes.png';
+import lojivaConfigurarFrenet from '../../assets/integracoes/frenet/lojiva-configurar-frenet.png';
 
 A Frenet é uma plataforma de cotação e contratação de fretes. A integração com a Lojiva traz a cotação e a geração de etiquetas para dentro das vendas e das trocas da loja.
 
@@ -52,10 +54,16 @@ A Frenet é uma plataforma de cotação e contratação de fretes. A integraçã
 
 ### 2. Conecte a Frenet na Lojiva
 
-1. Na Lojiva, abra **Integrações** no menu lateral e selecione a aba **Fretes**. No card **Frenet**, clique em **Conectar**. Depois de conectar, o botão passa a ser **Configurar**, e o card mostra o status **Conectado** ou **Desconectado**.
+1. Na Lojiva, abra **Canais > Integrações** no menu lateral e selecione a aba **Fretes**. No card **Frenet**, clique em **Conectar**. Depois de conectar, o botão passa a ser **Configurar**, e o card mostra o status **Conectado** ou **Desconectado**.
+
+<Image src={lojivaIntegracoesFretes} alt="Tela de Integrações da Lojiva com Canais no menu lateral, aba Fretes selecionada e card Frenet conectado" />
+
 2. No modal **Configurar Frenet**, cole o token em **Token da conta Frenet**.
 3. Em **Peso da embalagem (kg)**, informe o peso da caixa que você costuma enviar. O padrão é **0,3 kg**, com valores permitidos de **0 a 30 kg**. Esse peso é somado ao dos produtos na cotação e na etiqueta.
-4. Em **Endereço da empresa**, preencha o endereço de origem com **CEP, Rua, Número, Complemento, Bairro, Cidade e Estado**. O endereço de origem é necessário para concluir a integração.
+
+<Image src={lojivaConfigurarFrenet} alt="Modal Configurar Frenet da Lojiva com os campos Token da conta Frenet e Peso da embalagem, além dos botões Testar conexão, Remover e Salvar" />
+
+4. Se o modal mostrar **Endereço da empresa**, preencha o endereço de origem com **CEP, Rua, Número, Complemento, Bairro, Cidade e Estado**. Essa seção aparece quando o endereço da empresa está incompleto; complete-o para concluir a integração.
 5. Clique em **Salvar**. A Lojiva confirma com **“Integração Frenet salva.”**. Abra **Configurar** novamente e clique em **Testar conexão**; se estiver ativa, aparece **“Conexão com a Frenet ativa.”**. Para desfazer a integração, use **Remover** no mesmo modal.
 
 Depois, use a Frenet para cotar frete e gerar etiquetas no **PDV** e nas **trocas**.
