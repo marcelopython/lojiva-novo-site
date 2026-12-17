@@ -11,6 +11,27 @@ type FormData = {
 
 type FormErrors = Partial<Record<keyof FormData, string>>;
 type TrackingContact = Pick<FormData, 'name' | 'email' | 'phone'>;
+type Touch = Record<string, string>;
+
+const TOUCH_KEYS = [
+  'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id',
+  'gclid', 'gbraid', 'wbraid', 'fbclid', 'landing_path', 'referrer_host', 'captured_at',
+] as const;
+
+const readTouch = (key: string): Touch | undefined => {
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(key) || 'null');
+    if (!stored || typeof stored !== 'object' || Array.isArray(stored)) return undefined;
+    const touch: Touch = {};
+    for (const field of TOUCH_KEYS) {
+      const value = (stored as Record<string, unknown>)[field];
+      if (typeof value === 'string') touch[field] = value.slice(0, 255);
+    }
+    return Object.keys(touch).length ? touch : undefined;
+  } catch {
+    return undefined;
+  }
+};
 
 const formatPhone = (value: string): string => {
   const numbers = value.replace(/\D/g, '');
@@ -68,6 +89,7 @@ const validateField = (name: keyof FormData, value: string): string | undefined 
 
 declare global {
   interface Window {
+    gtag?: (...args: unknown[]) => void;
     lojivaTrack?: {
       ctaClick: (label: string) => void;
       signupStart: (customer: TrackingContact) => void;
@@ -146,6 +168,10 @@ export default function SignupForm() {
         const value = params.get(key);
         if (value) payload[key] = value;
       });
+      const firstTouch = readTouch('lj_first_touch');
+      const lastTouch = readTouch('lj_last_touch');
+      if (firstTouch) payload.first_touch = firstTouch;
+      if (lastTouch) payload.last_touch = lastTouch;
 
       const response = await fetch(`${SIGNUP_API_BASE}/register/send-code`, {
         method: 'POST',
@@ -191,15 +217,39 @@ export default function SignupForm() {
         throw new Error(message || 'Código inválido ou expirado.');
       }
 
+      const result = await response.json().catch(() => null);
+      const trial = result?.analytics?.trial_started;
       setStep('done');
       window.lojivaTrack?.leadSubmit({
         name: String(pendingPayload.name),
         email: String(pendingPayload.email),
         phone: String(pendingPayload.phone),
       });
-      window.setTimeout(() => {
+      let redirected = false;
+      const redirect = () => {
+        if (redirected) return;
+        redirected = true;
         window.location.href = `${LOGIN_URL}/login?email=${encodeURIComponent(String(pendingPayload.email))}`;
-      }, 1500);
+      };
+      window.setTimeout(redirect, 1500);
+      if (trial && typeof trial.event_id === 'string' && trial.event_id) {
+        const storageKey = `lj_trial_started_${trial.event_id}`;
+        let alreadySent = false;
+        try {
+          alreadySent = localStorage.getItem(storageKey) !== null;
+          if (!alreadySent) localStorage.setItem(storageKey, '1');
+        } catch {
+          // Sem armazenamento, a deduplicação principal continua no back.
+        }
+        if (!alreadySent) {
+          // Lista explícita: nenhum dado do formulário ou da resposta fora do contrato entra no GA4.
+          const event: Record<string, unknown> = { event_id: trial.event_id };
+          for (const field of ['trial_id_hash', 'account_id_hash', 'plan_id', 'trial_days', 'signup_method', 'source_surface']) {
+            if (trial[field] !== undefined) event[field] = trial[field];
+          }
+          window.gtag?.('event', 'trial_started', { ...event, transport_type: 'beacon', event_callback: redirect });
+        }
+      }
     } catch (err) {
       setCodeError(err instanceof Error ? err.message : 'Erro inesperado. Tente novamente.');
     } finally {

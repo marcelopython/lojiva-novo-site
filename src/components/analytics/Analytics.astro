@@ -14,8 +14,34 @@ const CLARITY_ID = 'xiphgefdec';
     dataLayer.push(arguments);
   }
   gtag('js', new Date());
-  gtag('config', GA4_ID);
+  gtag('config', GA4_ID, new URLSearchParams(location.search).get('debug_mode') === '1' ? { debug_mode: true } : {});
   window.gtag = gtag;
+</script>
+
+<script is:inline>
+  const touchKeys = [
+    'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id',
+    'gclid', 'gbraid', 'wbraid', 'fbclid',
+  ];
+  const params = new URLSearchParams(location.search);
+  const touch = {};
+  for (const key of touchKeys) {
+    const value = params.get(key);
+    if (value) touch[key] = value.slice(0, 255);
+  }
+  touch.landing_path = location.pathname.slice(0, 255);
+  try {
+    touch.referrer_host = document.referrer ? new URL(document.referrer).hostname.slice(0, 255) : '';
+  } catch {
+    touch.referrer_host = '';
+  }
+  touch.captured_at = new Date().toISOString();
+  try {
+    if (localStorage.getItem('lj_first_touch') === null) localStorage.setItem('lj_first_touch', JSON.stringify(touch));
+    if (touchKeys.some((key) => params.has(key))) localStorage.setItem('lj_last_touch', JSON.stringify(touch));
+  } catch {
+    // Armazenamento pode estar indisponível; o cadastro continua sem atribuição persistida.
+  }
 </script>
 
 <script is:inline define:vars={{ META_PIXEL_ID }}>
@@ -87,7 +113,6 @@ const CLARITY_ID = 'xiphgefdec';
       trackMeta('InitiateCheckout', undefined, customer);
     },
     leadSubmit(customer) {
-      window.gtag?.('event', 'generate_lead');
       trackMeta('Lead', undefined, customer);
     },
     whatsappClick() {
