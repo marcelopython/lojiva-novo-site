@@ -142,6 +142,7 @@ export const FOOTER_COLUMNS = [
     title: 'Empresa',
     links: [
       { label: 'Sobre a Lojiva', href: '/sobre' },
+      { label: 'Para contadores', href: '/parceiro-contador' },
       { label: 'Preços', href: '/precos' },
       { label: 'Falar com especialista', href: '#whatsapp' },
     ],

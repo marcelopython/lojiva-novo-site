@@ -1,0 +1,121 @@
+---
+// Mini-telas ilustrativas da /parceiro-contador (LJV-336), no mesmo estilo da MiniTela da /para-lojas.
+// Rótulos tirados do painel real do afiliado (src/components/islands/AffiliatePanel.tsx, LJV-335):
+// "Hoje você recebe", "Faltam N empresas ativas para a faixa X", "Ativas e em dia", "Recebido no mês",
+// "Conta para a faixa", "Situação". Nomes de lojas e valores são fictícios; % e preços vêm das constantes.
+import Icon from '@/components/para-lojas/Icon.astro';
+import { AFFILIATE_TIERS } from '@/data/affiliateTiers';
+import { PLANS, formatBRL } from '@/data/plans';
+
+type Tipo = 'resumo' | 'link' | 'recorrente' | 'pix' | 'empresas' | 'cadastro';
+type Props = { tipo: Tipo; class?: string };
+const { tipo, class: className = '' } = Astro.props;
+
+const plano = PLANS.find((p) => p.key === 'start')!;
+const atual = AFFILIATE_TIERS[1];
+const proxima = AFFILIATE_TIERS[2];
+const ativas = 9;
+const progresso = Math.round(((ativas - atual.minimo) / (proxima.minimo - atual.minimo)) * 100);
+const porLoja = Math.round((plano.precoCentavos * atual.percentual) / 100);
+const lojas = ['Loja Aurora', 'Ateliê Bela', 'Mercadinho Sol', 'Casa Ferraz'];
+
+const descricoes: Record<Tipo, string> = {
+  resumo: `Ilustração do painel do afiliado: faixa ${atual.nome}, ${atual.percentual}% hoje, ${ativas} empresas ativas e em dia e o progresso para a faixa ${proxima.nome}.`,
+  link: 'Ilustração do link de indicação do parceiro, no formato lojiva.com.br/?ref=SEU-CODIGO, com o botão de copiar.',
+  recorrente: 'Ilustração das comissões lançadas mês a mês pelas mensalidades pagas das lojas indicadas.',
+  pix: 'Ilustração do pagamento das comissões por Pix, na chave informada no cadastro do parceiro.',
+  empresas: 'Ilustração da lista de empresas indicadas, com a situação de cada uma e se conta para a faixa.',
+  cadastro: 'Ilustração de uma nova empresa indicada que se cadastrou pelo link do parceiro.',
+};
+const screen = 'rounded-2xl bg-white p-4 text-[12px] leading-snug text-slate-700 shadow-[0_10px_30px_-12px_hsl(222_60%_20%/0.25)] ring-1 ring-slate-900/5';
+---
+
+<div role="img" aria-label={descricoes[tipo]} class={`relative flex h-full w-full items-center justify-center ${className}`}>
+  <div aria-hidden="true" class="w-full max-w-[360px] select-none">
+    {tipo === 'resumo' && (
+      <div class={`${screen} p-5`}>
+        <div class="flex items-center justify-between">
+          <p class="text-[13px] font-semibold text-slate-900">Painel do afiliado</p>
+          <span class="rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-primary-deep">Faixa {atual.nome}</span>
+        </div>
+        <p class="mt-4 text-[12px] text-slate-500">Hoje você recebe</p>
+        <p class="font-display text-[34px] font-bold leading-none text-[var(--lp-navy)]">{atual.percentual}%</p>
+        <div class="mt-4 h-2 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full bg-primary" style={`width:${progresso}%`}></div></div>
+        <p class="mt-2 text-[12px] text-slate-500">Faltam {proxima.minimo - ativas} empresas ativas para a faixa {proxima.nome} ({proxima.percentual}%)</p>
+        <div class="mt-4 grid grid-cols-2 gap-2">
+          <div class="rounded-xl bg-slate-50 p-3"><p class="text-[11px] text-slate-500">Ativas e em dia</p><p class="font-display text-[18px] font-bold text-[var(--lp-navy)]">{ativas}</p></div>
+          <div class="rounded-xl bg-slate-50 p-3"><p class="text-[11px] text-slate-500">Recebido no mês</p><p class="font-display text-[18px] font-bold text-[var(--lp-navy)]">{formatBRL(porLoja * ativas)}</p></div>
+        </div>
+      </div>
+    )}
+
+    {tipo === 'link' && (
+      <div class={screen}>
+        <p class="text-[13px] font-semibold text-slate-900">Seu link de indicação</p>
+        <div class="mt-3 flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2 pl-3">
+          <span class="min-w-0 flex-1 break-all font-mono text-[12px] text-slate-700">lojiva.com.br/?ref=<span class="font-semibold text-primary">SEU-CODIGO</span></span>
+          <span class="rounded-lg bg-primary px-2.5 py-1.5 text-[11px] font-semibold text-white">Copiar</span>
+        </div>
+        <div class="mt-3 flex items-center gap-2 rounded-xl bg-emerald-50 p-2.5 text-[12px] text-emerald-700">
+          <Icon name="check" class="h-4 w-4 shrink-0" strokeWidth={2.4} />Indicação guardada por 90 dias no navegador do lojista
+        </div>
+      </div>
+    )}
+
+    {tipo === 'recorrente' && (
+      <div class={screen}>
+        <p class="text-[13px] font-semibold text-slate-900">Comissões · {lojas[0]}</p>
+        <ul class="mt-3 space-y-2">
+          {['Set.', 'Out.', 'Nov.', 'Dez.'].map((mes, i) => (
+            <li class="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2">
+              <span class="flex items-center gap-2 whitespace-nowrap">Mensalidade · {mes.toLowerCase()}{i === 3 && <span class="whitespace-nowrap rounded-full bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700">A receber</span>}</span>
+              <span class="shrink-0 font-semibold text-[var(--lp-navy)]">+ {formatBRL(porLoja)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    {tipo === 'pix' && (
+      <div class={`${screen} text-center`}>
+        <span class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"><Icon name="check" class="h-6 w-6" strokeWidth={2.4} /></span>
+        <p class="mt-3 text-[13px] font-semibold text-slate-900">Comissões pagas por Pix</p>
+        <p class="mt-1 font-display text-[26px] font-bold leading-none text-[var(--lp-navy)]">{formatBRL(porLoja * ativas)}</p>
+        <div class="mt-4 space-y-1.5 rounded-xl bg-slate-50 p-3 text-left">
+          <p class="flex justify-between gap-3"><span class="text-slate-500">Chave Pix</span><span class="font-medium">a do seu cadastro</span></p>
+          <p class="flex justify-between gap-3"><span class="text-slate-500">Comissões</span><span class="font-medium">{ativas} lojas</span></p>
+        </div>
+      </div>
+    )}
+
+    {tipo === 'empresas' && (
+      <div class={screen}>
+        <p class="text-[13px] font-semibold text-slate-900">Empresas indicadas</p>
+        <ul class="mt-3 divide-y divide-slate-100">
+          {[
+            { nome: lojas[0], situacao: 'Ativa e em dia', cor: 'bg-emerald-50 text-emerald-700', conta: true },
+            { nome: lojas[2], situacao: 'Em atraso há 12 dias', cor: 'bg-amber-50 text-amber-700', conta: true },
+            { nome: lojas[3], situacao: 'Cancelada', cor: 'bg-slate-100 text-slate-500', conta: false },
+          ].map((e) => (
+            <li class="flex items-center justify-between gap-2 py-2">
+              <span class="min-w-0"><span class="block truncate font-medium text-slate-900">{e.nome}</span><span class={`mt-0.5 inline-block rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${e.cor}`}>{e.situacao}</span></span>
+              <span class={`shrink-0 text-[11px] font-semibold ${e.conta ? 'text-primary' : 'text-slate-400'}`}>{e.conta ? 'Conta para a faixa' : 'Não conta'}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+    {tipo === 'cadastro' && (
+      <div class={screen}>
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-primary"><Icon name="store" class="h-5 w-5" /></span>
+          <div class="min-w-0 flex-1">
+            <p class="text-[13px] font-semibold text-slate-900">Nova empresa indicada</p>
+            <p class="text-[12px] text-slate-500">{lojas[2]} entrou pelo seu link</p>
+          </div>
+          <span class="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">Vinculada</span>
+        </div>
+      </div>
+    )}
+  </div>
+</div>
