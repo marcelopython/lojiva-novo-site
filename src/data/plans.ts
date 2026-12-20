@@ -137,7 +137,7 @@ export function formatBRL(centavos: number): string {
 
 export const CADASTRO_URL_BASE = '/cadastro';
 export const DEFAULT_SIGNUP_PLAN_ID = 'pla_69b0430885e11jqBe';
-export const SIGNUP_API_BASE = 'http://apiadm.lojiva.com.br/api';
+export const SIGNUP_API_BASE = 'https://apiadm.lojiva.com.br/api';
 export const LOGIN_URL = 'https://adm.lojiva.com.br';
 export const LOGIN_NOVO_URL = 'https://adm.lojiva.com.br/login';
 export const LOGIN_ANTIGO_URL = 'https://app.lojiva.com.br/login';
