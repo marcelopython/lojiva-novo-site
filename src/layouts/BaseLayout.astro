@@ -33,6 +33,14 @@ const { title, description, image, jsonLd, noindex, ogType, publishedTime, modif
       publishedTime={publishedTime}
       modifiedTime={modifiedTime}
     />
+    <script is:inline>
+      const ref = new URLSearchParams(location.search).get('ref')?.trim();
+      if (ref) {
+        const domain = /(^|\.)lojiva\.com\.br$/.test(location.hostname) ? '; Domain=.lojiva.com.br' : '';
+        const secure = location.protocol === 'https:' ? '; Secure' : '';
+        document.cookie = `lojiva_ref=${encodeURIComponent(ref)}; Max-Age=${90 * 24 * 60 * 60}; Path=/; SameSite=Lax${domain}${secure}`;
+      }
+    </script>
     <Analytics />
   </head>
   <body class="font-sans antialiased">

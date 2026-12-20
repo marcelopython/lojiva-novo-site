@@ -204,11 +204,21 @@ export default function SignupForm() {
     setIsConfirming(true);
 
     try {
+      const affiliateCookie = document.cookie.split('; ').find((part) => part.startsWith('lojiva_ref='));
+      let affiliateCode: string | undefined;
+      if (affiliateCookie) {
+        try {
+          affiliateCode = decodeURIComponent(affiliateCookie.slice('lojiva_ref='.length));
+        } catch {
+          // Cookie malformado não impede o cadastro.
+        }
+      }
       const response = await fetch(`${SIGNUP_API_BASE}/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...pendingPayload,
+          ...(affiliateCode ? { affiliate_code: affiliateCode } : {}),
           verification_code: verificationCode.trim(),
           accepted_term_of_use: true,
         }),
