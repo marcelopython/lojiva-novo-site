@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AffiliatePanel from '@/components/islands/AffiliatePanel.tsx';
+---
+
+<BaseLayout
+  title="Painel do afiliado Lojiva"
+  description="Acompanhe suas indicações e comissões do programa de afiliados da Lojiva."
+  noindex
+>
+  <section class="container-page pb-20 pt-10">
+    <div class="mb-8 max-w-2xl">
+      <h1 class="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Painel do afiliado</h1>
+      <p class="mt-3 text-muted-foreground">
+        Entre com o WhatsApp cadastrado no programa. Você recebe um código de acesso pelo WhatsApp, sem senha.
+      </p>
+    </div>
+    <AffiliatePanel client:load />
+  </section>
+</BaseLayout>

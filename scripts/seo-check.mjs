@@ -15,7 +15,7 @@ const config = await readFile(join(root, 'astro.config.mjs'), 'utf8');
 const canonicalOrigin = config.match(/site:\s*['"](https?:\/\/[^'"]+)['"]/)?.[1];
 if (!canonicalOrigin) throw new Error('site ausente em astro.config.mjs');
 const collections = ['recursos', 'segmentos', 'integracoes', 'guias', 'comparar', 'perguntas', 'glossario'];
-const noindexPaths = new Set(['/cadastro', '/termos', '/privacidade', '/404']);
+const noindexPaths = new Set(['/cadastro', '/afiliado', '/termos', '/privacidade', '/404']);
 const errors = [];
 const warnings = [];
 const counts = { html: 0, sitemap: 0, content: 0, links: 0, jsonLd: 0, headingJumps: 0, httpPages: 0 };
