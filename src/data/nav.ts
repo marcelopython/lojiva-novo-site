@@ -29,6 +29,7 @@ export const PRODUTO_MENU: NavGroup = {
     { label: 'Compras e importação de XML', href: '/recursos/compras-e-xml', description: 'Entrada de estoque pela nota do fornecedor', section: 'Estoque' },
     { label: 'Fornecedores', href: '/recursos/fornecedores', description: 'Cadastro, busca e relatórios', section: 'Estoque' },
     { label: 'Logística de pedidos', href: '/recursos/logistica-de-pedidos', description: 'Embalar, coletar e enviar', section: 'Estoque' },
+    { label: 'Rastreamento inteligente', href: '/recursos/rastreamento-inteligente', description: 'Envios, alertas e devoluções', section: 'Estoque' },
     { label: 'Clientes', href: '/recursos/clientes', description: 'Cadastro, crédito e carteira', section: 'Gestão' },
     { label: 'Financeiro', href: '/recursos/financeiro', description: 'Contas a pagar, receber e fluxo de caixa', section: 'Financeiro' },
     { label: 'Extrato e saques', href: '/recursos/extrato-e-saques', description: 'Saldo do recebedor e solicitações', section: 'Financeiro' },
