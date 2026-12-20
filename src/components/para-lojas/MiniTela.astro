@@ -1,0 +1,174 @@
+---
+// Mini-telas ilustrativas da /para-lojas (LJV-326 R2). HTML/CSS, sem imagem.
+// Rótulos copiados das telas reais do lojiva-adm:
+//  caixa   → pages/OpenBox.tsx, diálogo "Fechar caixa" (Saldo esperado, Diferença prevista,
+//            Valores por forma de pagamento, Valor recebido em vendas)
+//  fiado   → pages/RelatorioLimiteFiado.tsx (Nome, Limite, Em aberto, Disponível, Situação:
+//            Liberado / Excedido)
+//  estoque → components/produtos/tabs/MovimentacoesTab.tsx (Entradas (n), Saídas (n), motivo "Venda")
+//  nota    → pages/Configuracoes.tsx ("Emitir nota fiscal automaticamente após a venda ser confirmada.")
+//  split   → components/pdv/balcao/BalcaoPaymentDialog.tsx (Dinheiro, Pix, Cartão,
+//            "Adicionar forma de pagamento", "Falta pagar", "Finalizar venda")
+//  tef     → BalcaoPaymentDialog.tsx ("Enviar para a maquininha")
+//  link    → pages/PublicPaymentLink.tsx ("Disponível para pagamento", "Link pronto para receber pagamento")
+// Valores, nomes e produtos são fictícios.
+type Tipo = 'caixa' | 'fiado' | 'estoque' | 'nota' | 'split' | 'tef' | 'link';
+type Props = { tipo: Tipo; class?: string };
+const { tipo, class: className = '' } = Astro.props;
+// Telas altas ficam presas no topo e somem num degradê embaixo, como um recorte de tela.
+const topo = tipo === 'caixa' || tipo === 'fiado' || tipo === 'estoque' || tipo === 'split';
+
+const descricoes: Record<Tipo, string> = {
+  caixa: 'Ilustração do fechamento de caixa: saldo esperado, valores por forma de pagamento, valor recebido em vendas e diferença prevista.',
+  fiado: 'Ilustração do relatório Limite de fiado: para cada cliente, limite, valor em aberto, disponível e situação.',
+  estoque: 'Ilustração das movimentações de estoque de um produto, com a saída gerada pela venda.',
+  nota: 'Ilustração da configuração de emissão automática de nota fiscal após a venda confirmada.',
+  split: 'Ilustração do pagamento no PDV dividido entre dinheiro, Pix e cartão.',
+  tef: 'Ilustração do PDV enviando o valor da venda para a maquininha.',
+  link: 'Ilustração da página do link de pagamento, com Pix, boleto e cartão.',
+};
+const screen = 'rounded-2xl bg-white p-4 text-[12px] leading-snug text-slate-700 shadow-[0_10px_30px_-12px_hsl(222_60%_20%/0.25)] ring-1 ring-slate-900/5';
+---
+
+<div role="img" aria-label={descricoes[tipo]} class={`relative flex h-full justify-center overflow-hidden ${topo ? 'items-start [mask-image:linear-gradient(to_bottom,black_82%,transparent)]' : 'items-center'} ${className}`}>
+  <div aria-hidden="true" class="w-full max-w-[340px] select-none">
+    {tipo === 'caixa' && (
+      <div class={screen}>
+        <p class="text-[14px] font-semibold text-slate-900">Fechar caixa</p>
+        <p class="text-[11px] text-slate-500">Confira o saldo contado antes de encerrar a sessão.</p>
+        <div class="mt-3 grid grid-cols-2 gap-2 rounded-lg border border-slate-200 p-2.5">
+          <div><p class="text-slate-500">Saldo esperado</p><p class="font-semibold text-slate-900">R$ 1.240,00</p></div>
+          <div><p class="text-slate-500">Diferença prevista</p><p class="font-semibold text-red-600">-R$ 12,50</p></div>
+        </div>
+        <div class="mt-2 rounded-lg border border-slate-200 p-2.5">
+          <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Valores por forma de pagamento</p>
+          <div class="mt-1.5 space-y-1">
+            <div class="flex justify-between"><span>Dinheiro</span><span class="font-medium">R$ 412,00</span></div>
+            <div class="flex justify-between"><span>Pix</span><span class="font-medium">R$ 538,40</span></div>
+            <div class="flex justify-between"><span>Cartão</span><span class="font-medium">R$ 289,60</span></div>
+          </div>
+        </div>
+        <p class="mt-2 text-[11px] font-medium text-slate-600">Valor recebido em vendas</p>
+        <div class="mt-1 rounded-md border border-primary/40 px-2.5 py-1.5 font-semibold text-slate-900 ring-2 ring-primary/15">R$ 1.227,50</div>
+      </div>
+    )}
+
+    {tipo === 'fiado' && (
+      <div class={screen}>
+        <div class="flex items-center justify-between">
+          <p class="text-[14px] font-semibold text-slate-900">Limite de fiado</p>
+          <span class="rounded-md border border-slate-200 px-2 py-0.5 text-[10px] text-slate-500">PDF</span>
+        </div>
+        <div class="mt-3 grid grid-cols-[1.3fr_1fr_1fr_1fr] gap-x-2 border-b border-slate-200 pb-1.5 text-[10px] font-medium text-slate-500">
+          <span>Nome</span><span class="text-right">Limite</span><span class="text-right">Em aberto</span><span class="text-right">Disponível</span>
+        </div>
+        {[
+          ['Ana Souza', '500,00', '320,00', '180,00', false],
+          ['Bruno Lima', '300,00', '340,00', '-40,00', true],
+          ['Carla Dias', '800,00', '150,00', '650,00', false],
+        ].map(([nome, lim, aberto, disp, exc]) => (
+          <div class="grid grid-cols-[1.3fr_1fr_1fr_1fr] items-center gap-x-2 border-b border-slate-100 py-1.5 text-[11px]">
+            <span class="flex flex-col font-medium text-slate-900">{nome}
+              <span class={`mt-0.5 w-fit rounded-full border px-1.5 text-[9px] font-semibold ${exc ? 'border-red-200 bg-red-50 text-red-600' : 'border-emerald-200 bg-emerald-50 text-emerald-700'}`}>{exc ? 'Excedido' : 'Liberado'}</span>
+            </span>
+            <span class="text-right tabular-nums">{lim}</span>
+            <span class="text-right tabular-nums">{aberto}</span>
+            <span class={`text-right tabular-nums ${exc ? 'font-semibold text-red-600' : ''}`}>{disp}</span>
+          </div>
+        ))}
+      </div>
+    )}
+
+    {tipo === 'estoque' && (
+      <div class={screen}>
+        <p class="text-[14px] font-semibold text-slate-900">Calça jeans reta · 38</p>
+        <p class="text-[11px] text-slate-500">Saldo atual: <strong class="text-slate-900">11</strong></p>
+        <div class="mt-3 flex gap-1.5 text-[11px]">
+          <span class="rounded-md bg-slate-100 px-2 py-1 font-medium text-slate-900">Todas</span>
+          <span class="rounded-md px-2 py-1 text-slate-500">Entradas (1)</span>
+          <span class="rounded-md px-2 py-1 text-slate-500">Saídas (2)</span>
+        </div>
+        {[
+          ['Venda', 'Pedido #1042 · hoje 15:42', '-1', false],
+          ['Venda', 'Pedido #1037 · hoje 11:08', '-1', false],
+          ['Movimentação manual', 'Entrada de mercadoria · 18/12', '+12', true],
+        ].map(([motivo, quando, qtd, entrada]) => (
+          <div class="mt-2 flex items-center gap-2.5 rounded-lg border border-slate-100 p-2">
+            <span class={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] font-bold ${entrada ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-600'}`}>{entrada ? '↓' : '↑'}</span>
+            <span class="min-w-0 flex-1"><span class="block font-medium text-slate-900">{motivo}</span><span class="block truncate text-[10px] text-slate-500">{quando}</span></span>
+            <span class={`font-bold ${entrada ? 'text-emerald-600' : 'text-red-600'}`}>{qtd}</span>
+          </div>
+        ))}
+      </div>
+    )}
+
+    {tipo === 'nota' && (
+      <div class={screen}>
+        <p class="text-[14px] font-semibold text-slate-900">Nota fiscal</p>
+        <div class="mt-3 flex items-start gap-3 rounded-lg border border-slate-200 p-2.5">
+          <span class="mt-0.5 flex h-4 w-7 shrink-0 items-center justify-end rounded-full bg-primary p-0.5"><span class="h-3 w-3 rounded-full bg-white"></span></span>
+          <span class="text-slate-700">Emitir nota fiscal automaticamente após a venda ser confirmada.</span>
+        </div>
+        <div class="mt-2 flex items-center justify-between rounded-lg bg-slate-50 p-2.5">
+          <span><span class="block font-medium text-slate-900">Pedido #1042 · NFC-e</span><span class="text-[10px] text-slate-500">R$ 189,90 · Pix</span></span>
+          <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">Autorizada</span>
+        </div>
+      </div>
+    )}
+
+    {tipo === 'split' && (
+      <div class={screen}>
+        <div class="flex items-baseline justify-between">
+          <p class="text-[14px] font-semibold text-slate-900">Pagamento</p>
+          <p class="text-[11px] text-slate-500">Total <strong class="text-[14px] text-slate-900">R$ 189,90</strong></p>
+        </div>
+        {[
+          ['Dinheiro', 'R$ 50,00'],
+          ['Pix', 'R$ 89,90'],
+          ['Cartão', 'R$ 50,00'],
+        ].map(([forma, valor]) => (
+          <div class="mt-2 flex items-center justify-between rounded-lg border border-slate-200 px-2.5 py-2">
+            <span class="font-medium text-slate-900">{forma}</span><span class="tabular-nums">{valor}</span>
+          </div>
+        ))}
+        <p class="mt-2 text-[11px] font-medium text-primary">+ Adicionar forma de pagamento</p>
+        <div class="mt-2 flex items-center justify-between border-t border-slate-100 pt-2">
+          <span class="text-slate-500">Falta pagar <strong class="text-slate-900">R$ 0,00</strong></span>
+          <span class="rounded-md bg-primary px-2.5 py-1.5 text-[11px] font-semibold text-white">Finalizar venda</span>
+        </div>
+      </div>
+    )}
+
+    {tipo === 'tef' && (
+      <div class="flex items-end justify-center gap-3">
+        <div class={`${screen} w-[58%]`}>
+          <p class="text-[11px] text-slate-500">Cartão · Pedido #1042</p>
+          <p class="mt-1 text-[20px] font-bold tabular-nums text-slate-900">R$ 189,90</p>
+          <span class="mt-3 block rounded-md bg-primary px-2 py-1.5 text-center text-[11px] font-semibold text-white">Enviar para a maquininha</span>
+        </div>
+        <div class="w-[34%] rounded-[22px] bg-slate-800 p-2 shadow-[0_14px_30px_-12px_hsl(222_60%_10%/0.5)]">
+          <div class="rounded-xl bg-emerald-50 px-2 py-3 text-center">
+            <p class="text-[9px] text-slate-500">Valor</p>
+            <p class="text-[13px] font-bold tabular-nums text-slate-900">189,90</p>
+          </div>
+          <div class="mt-2 grid grid-cols-3 gap-1">
+            {Array.from({ length: 9 }).map(() => <span class="h-2.5 rounded-sm bg-slate-600"></span>)}
+          </div>
+        </div>
+      </div>
+    )}
+
+    {tipo === 'link' && (
+      <div class={screen}>
+        <span class="inline-block rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">Disponível para pagamento</span>
+        <p class="mt-2 text-[14px] font-semibold text-slate-900">Link pronto para receber pagamento</p>
+        <p class="text-[20px] font-bold tabular-nums text-slate-900">R$ 249,00</p>
+        <div class="mt-2 grid grid-cols-3 gap-1.5 text-center text-[11px] font-medium">
+          <span class="rounded-lg border-2 border-primary bg-accent py-1.5 text-primary-deep">Pix</span>
+          <span class="rounded-lg border border-slate-200 py-1.5">Boleto</span>
+          <span class="rounded-lg border border-slate-200 py-1.5">Cartão</span>
+        </div>
+      </div>
+    )}
+  </div>
+</div>

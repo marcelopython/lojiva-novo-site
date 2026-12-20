@@ -7,7 +7,7 @@ import TestimonialCard from '@/components/ui/TestimonialCard.astro';
 import FaqSection from '@/components/ui/FaqSection.astro';
 import BrowserFrame from '@/components/ui/BrowserFrame.astro';
 import { TESTIMONIALS } from '@/data/testimonials';
-import { CUSTOMERS } from '@/data/customers';
+import LogoMarquee from '@/components/ui/LogoMarquee.astro';
 import { PLANS, formatBRL, whatsappUrl } from '@/data/plans';
 import { organizationSchema, websiteSchema, softwareApplicationSchema, faqSchema, jsonLdGraph } from '@/lib/schema';
 import dashboardVendas from '@/assets/dashboard-vendas.png';
@@ -107,16 +107,7 @@ const jsonLd = jsonLdGraph(organizationSchema(), websiteSchema(), softwareApplic
   <section class="border-b border-border py-10">
     <div>
       <p class="text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground">Usada por lojas de moda e varejo em todo o Brasil</p>
-      <div class="customer-marquee mt-6 overflow-hidden" tabindex="0" role="region" aria-label="Clientes da Lojiva">
-        <div class="customer-track">
-          <div class="customer-group">
-            {CUSTOMERS.map((name) => <span class="customer-name text-sm font-semibold uppercase text-foreground/70">{name}</span>)}
-          </div>
-          <div class="customer-group customer-copy" aria-hidden="true">
-            {CUSTOMERS.map((name) => <span class="customer-name text-sm font-semibold uppercase text-foreground/70">{name}</span>)}
-          </div>
-        </div>
-      </div>
+      <LogoMarquee class="mt-6" label="Clientes da Lojiva" />
     </div>
   </section>
 
@@ -211,57 +202,3 @@ const jsonLd = jsonLdGraph(organizationSchema(), websiteSchema(), softwareApplic
     </div>
   </section>
 </BaseLayout>
-
-<style>
-  .customer-marquee {
-    width: 100%;
-    overflow: hidden;
-    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-  }
-
-  .customer-marquee:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: -2px;
-  }
-
-  .customer-track {
-    display: flex;
-    width: max-content;
-    animation: customer-scroll 55s linear infinite;
-  }
-
-  .customer-marquee:hover .customer-track,
-  .customer-marquee:focus-within .customer-track {
-    animation-play-state: paused;
-  }
-
-  .customer-group {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: 3rem;
-    padding-right: 3rem;
-  }
-
-  .customer-name {
-    flex: none;
-    white-space: nowrap;
-  }
-
-  @keyframes customer-scroll {
-    to { transform: translateX(-50%); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .customer-marquee { mask-image: none; }
-    .customer-track { width: 100%; animation: none; }
-    .customer-group {
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1rem 2.5rem;
-      padding: 0 1rem;
-    }
-    .customer-copy { display: none; }
-    .customer-name { white-space: normal; }
-  }
-</style>

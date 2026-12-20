@@ -7,21 +7,28 @@ const META_PIXEL_ID = '1585221612536736';
 const CLARITY_ID = 'xiphgefdec';
 ---
 
-<script is:inline src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`}></script>
 <script is:inline define:vars={{ GA4_ID }}>
+  const productionHost = ['lojiva.com.br', 'www.lojiva.com.br'].includes(location.hostname);
   window.dataLayer = window.dataLayer || [];
   function gtag() {
-    dataLayer.push(arguments);
+    if (productionHost) dataLayer.push(arguments);
+    else console.info('[lj-analytics]', ...Array.from(arguments).map((value) => typeof value === 'object' ? JSON.stringify(value) : value));
   }
-  gtag('js', new Date());
-  gtag('config', GA4_ID, new URLSearchParams(location.search).get('debug_mode') === '1' ? { debug_mode: true } : {});
+  if (productionHost) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
+    document.head.appendChild(script);
+    gtag('js', new Date());
+    gtag('config', GA4_ID, new URLSearchParams(location.search).get('debug_mode') === '1' ? { debug_mode: true } : {});
+  }
   window.gtag = gtag;
 </script>
 
 <script is:inline>
   const touchKeys = [
     'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id',
-    'gclid', 'gbraid', 'wbraid', 'fbclid',
+    'gclid', 'gbraid', 'wbraid', 'fbclid', 'intent',
   ];
   const params = new URLSearchParams(location.search);
   const touch = {};
@@ -45,6 +52,7 @@ const CLARITY_ID = 'xiphgefdec';
 </script>
 
 <script is:inline define:vars={{ META_PIXEL_ID }}>
+  const metaProductionHost = ['lojiva.com.br', 'www.lojiva.com.br'].includes(location.hostname);
   const cookie = (name) => document.cookie.split('; ').find((part) => part.startsWith(`${name}=`))?.slice(name.length + 1);
   const setCookie = (name, value, maxAge) => {
     document.cookie = `${name}=${encodeURIComponent(value)}; Max-Age=${maxAge}; Path=/; Domain=.lojiva.com.br; SameSite=Lax; Secure`;
@@ -54,14 +62,14 @@ const CLARITY_ID = 'xiphgefdec';
     return value ? decodeURIComponent(value) : undefined;
   };
   const fbclid = new URLSearchParams(location.search).get('fbclid');
-  if (fbclid) setCookie('_fbc', `fb.1.${Date.now()}.${fbclid}`, 90 * 24 * 60 * 60);
+  if (metaProductionHost && fbclid) setCookie('_fbc', `fb.1.${Date.now()}.${fbclid}`, 90 * 24 * 60 * 60);
   const fbc = readCookie('_fbc') || (fbclid ? `fb.1.${Date.now()}.${fbclid}` : undefined);
   const visitorId = readCookie('lj_vid') || crypto.randomUUID();
-  if (!readCookie('lj_vid')) setCookie('lj_vid', visitorId, 365 * 24 * 60 * 60);
+  if (metaProductionHost && !readCookie('lj_vid')) setCookie('lj_vid', visitorId, 365 * 24 * 60 * 60);
   const fbp = readCookie('_fbp') || `fb.1.${Date.now()}.${Math.floor(Math.random() * 1e10)}`;
-  if (!readCookie('_fbp')) setCookie('_fbp', fbp, 90 * 24 * 60 * 60);
+  if (metaProductionHost && !readCookie('_fbp')) setCookie('_fbp', fbp, 90 * 24 * 60 * 60);
 
-  !(function (f, b, e, v, n, t, s) {
+  if (metaProductionHost) !(function (f, b, e, v, n, t, s) {
     if (f.fbq) return;
     n = f.fbq = function () {
       n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
@@ -77,9 +85,13 @@ const CLARITY_ID = 'xiphgefdec';
     s = b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t, s);
   })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', META_PIXEL_ID, { external_id: visitorId });
+  if (metaProductionHost) fbq('init', META_PIXEL_ID, { external_id: visitorId });
 
   const trackMeta = (eventName, details, customer) => {
+    if (!metaProductionHost) {
+      console.info('[lj-analytics]', 'meta', eventName);
+      return;
+    }
     const eventID = crypto.randomUUID();
     fbq(eventName === 'CTAClick' || eventName === 'WhatsAppClick' ? 'trackCustom' : 'track', eventName, details || {}, { eventID });
     let saved = {};
@@ -99,15 +111,19 @@ const CLARITY_ID = 'xiphgefdec';
         .catch(() => {});
     } catch { /* Falha de rastreamento não interfere na navegação. */ }
   };
-  trackMeta('PageView');
+  if (metaProductionHost) trackMeta('PageView');
 
   // Helpers de evento reaproveitáveis por qualquer CTA/formulário do site.
   window.lojivaTrack = {
-    ctaClick(label) {
-      window.gtag?.('event', 'cta_click', { cta_label: label });
+    ctaClick(label, params = {}) {
+      window.gtag?.('event', 'cta_click', { cta_label: label, ...params });
       trackMeta('CTAClick', { label });
     },
     signupStart(customer) {
+      try {
+        if (sessionStorage.getItem('lj_sign_up_start_sent') === '1') return;
+        sessionStorage.setItem('lj_sign_up_start_sent', '1');
+      } catch { /* Armazenamento indisponível: mantém o evento no momento atual. */ }
       window.gtag?.('event', 'sign_up_start');
       try { sessionStorage.setItem('lj_meta_contact', JSON.stringify({ email: customer.email, phone: customer.phone })); } catch { /* Storage indisponível. */ }
       trackMeta('InitiateCheckout', undefined, customer);
@@ -123,7 +139,7 @@ const CLARITY_ID = 'xiphgefdec';
 </script>
 
 <script is:inline define:vars={{ CLARITY_ID }}>
-  (function (c, l, a, r, i, t, y) {
+  if (['lojiva.com.br', 'www.lojiva.com.br'].includes(location.hostname)) (function (c, l, a, r, i, t, y) {
     c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
     t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
     y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);

@@ -15,7 +15,7 @@ type Touch = Record<string, string>;
 
 const TOUCH_KEYS = [
   'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id',
-  'gclid', 'gbraid', 'wbraid', 'fbclid', 'landing_path', 'referrer_host', 'captured_at',
+  'gclid', 'gbraid', 'wbraid', 'fbclid', 'intent', 'landing_path', 'referrer_host', 'captured_at',
 ] as const;
 
 const readTouch = (key: string): Touch | undefined => {
@@ -91,7 +91,7 @@ declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
     lojivaTrack?: {
-      ctaClick: (label: string) => void;
+      ctaClick: (label: string, params?: { intent?: string; cta_position?: string }) => void;
       signupStart: (customer: TrackingContact) => void;
       leadSubmit: (customer: TrackingContact) => void;
       whatsappClick: () => void;
@@ -167,7 +167,7 @@ export default function SignupForm() {
         document: formData.document.replace(/\D/g, ''),
       };
       payload.plan_id = params.has('plan_id') ? params.get('plan_id') : DEFAULT_SIGNUP_PLAN_ID;
-      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((key) => {
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'intent'].forEach((key) => {
         const value = params.get(key);
         if (value) payload[key] = value;
       });

@@ -1,0 +1,33 @@
+---
+// Colagem do hero da /para-lojas (LJV-326 R2). Fotos de banco (Pexels, licença livre) até haver
+// fotos reais de clientes. Créditos: lojiva-engineering/tasks/LJV-326-para-lojas-melhoria/RESULT-site.md (R2).
+import { Image } from 'astro:assets';
+import donaLoja from '@/assets/para-lojas/dona-loja-roupas.webp';
+import balcao from '@/assets/para-lojas/balcao-maquininha.webp';
+import caixa from '@/assets/para-lojas/caixa-loja.webp';
+import Icon from './Icon.astro';
+---
+
+<div class="relative mx-auto w-full max-w-[600px] lg:max-w-none">
+  <div class="grid h-[340px] grid-cols-[0.78fr_1fr] grid-rows-2 gap-3 sm:h-[460px] sm:gap-4 lg:h-[520px]">
+    <Image src={balcao} alt="Cliente pagando com cartão na maquininha, no balcão de uma loja" class="h-full w-full rounded-[24px] object-cover sm:rounded-[32px]" widths={[280, 420, 560]} sizes="(min-width: 1024px) 260px, 40vw" loading="lazy" decoding="async" />
+    <Image src={donaLoja} alt="Dona de loja de roupas sorrindo, com o celular na mão, entre as araras" class="row-span-2 h-full w-full rounded-[24px] object-cover object-[35%_center] sm:rounded-[32px]" widths={[360, 540, 720, 960]} sizes="(min-width: 1024px) 340px, 55vw" loading="eager" decoding="async" />
+    <Image src={caixa} alt="Atendente registrando a venda no caixa de uma loja pequena" class="h-full w-full rounded-[24px] object-cover object-[70%_center] sm:rounded-[32px]" widths={[280, 420, 560]} sizes="(min-width: 1024px) 260px, 40vw" loading="lazy" decoding="async" />
+  </div>
+
+  <!-- Chips de UI: função real do sistema (venda no PDV e baixa do estoque). Valores ilustrativos. -->
+  <div class="absolute -left-1 top-[44%] w-[205px] rounded-2xl bg-white p-3 shadow-[0_18px_40px_-14px_hsl(224_70%_16%/0.35)] ring-1 ring-slate-900/5 sm:-left-6 sm:w-[240px] sm:p-3.5" aria-hidden="true">
+    <div class="flex items-center gap-2.5">
+      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"><Icon name="check" class="h-5 w-5" strokeWidth={2.4} /></span>
+      <div class="min-w-0">
+        <p class="text-[12px] text-slate-500">Venda #1042 · Pix</p>
+        <p class="font-display text-[17px] font-bold leading-tight text-[var(--lp-navy)]">R$ 189,90</p>
+      </div>
+    </div>
+  </div>
+  <div class="absolute -right-1 bottom-5 w-[200px] rounded-2xl bg-white p-3 shadow-[0_18px_40px_-14px_hsl(224_70%_16%/0.35)] ring-1 ring-slate-900/5 sm:-right-5 sm:bottom-8 sm:w-[236px] sm:p-3.5" aria-hidden="true">
+    <p class="flex items-center gap-1.5 text-[12px] font-semibold text-slate-900"><Icon name="package" class="h-4 w-4 text-primary" /> Estoque</p>
+    <p class="mt-1 truncate text-[12px] text-slate-500">Calça jeans reta · 38</p>
+    <p class="mt-1 flex items-center gap-2 font-display text-[16px] font-bold text-[var(--lp-navy)]">12 <span class="text-primary">→</span> 11 <span class="rounded-full bg-red-50 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-red-600">venda −1</span></p>
+  </div>
+</div>

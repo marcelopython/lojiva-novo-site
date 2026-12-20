@@ -1,0 +1,105 @@
+---
+// LJV-327: carrossel de logos de clientes (home e /para-lojas). Sem lib, só CSS.
+// - Duas linhas em sentidos opostos, lentas; pausa no hover e no foco.
+// - Cada linha tem uma cópia aria-hidden para o laço contínuo.
+// - prefers-reduced-motion: para, esconde a cópia e vira faixa com rolagem horizontal própria
+//   (a página não rola na horizontal).
+// - Logos sempre coloridos; no desktop, leve scale no hover.
+import { Image } from 'astro:assets';
+import { CUSTOMER_LOGOS } from '@/data/customer-logos';
+
+type Props = { label?: string; class?: string };
+const { label = 'Logos de lojas clientes da Lojiva', class: className = '' } = Astro.props;
+
+const meio = Math.ceil(CUSTOMER_LOGOS.length / 2);
+const linhas = [CUSTOMER_LOGOS.slice(0, meio), CUSTOMER_LOGOS.slice(meio)];
+---
+
+<div class={`logo-marquee ${className}`} role="region" aria-label={label} tabindex="0">
+  {linhas.map((logos, i) => (
+    <div class={`logo-row ${i === 1 ? 'logo-row--reverse' : ''}`}>
+      <div class="logo-track">
+        {[false, true].map((copia) => (
+          <ul class={`logo-group ${copia ? 'logo-copy' : ''}`} aria-hidden={copia ? 'true' : undefined}>
+            {logos.map((logo) => (
+              <li class="logo-item">
+                <Image
+                  src={logo.src}
+                  alt={copia ? '' : `Logo da ${logo.name}`}
+                  title={copia ? undefined : logo.name}
+                  widths={[160, 320]}
+                  sizes="72px"
+                  quality={70}
+                  loading="lazy"
+                  decoding="async"
+                  class="logo-img"
+                />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .logo-marquee {
+    display: grid;
+    gap: 1rem;
+    width: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  }
+  .logo-marquee:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+  .logo-row { overflow: hidden; }
+  .logo-track {
+    display: flex;
+    width: max-content;
+    animation: logo-scroll 80s linear infinite;
+  }
+  .logo-row--reverse .logo-track { animation-direction: reverse; }
+  .logo-marquee:hover .logo-track,
+  .logo-marquee:focus-within .logo-track { animation-play-state: paused; }
+  .logo-group {
+    display: flex;
+    flex: none;
+    gap: 1.25rem;
+    padding-right: 1.25rem;
+    margin: 0;
+    list-style: none;
+  }
+  .logo-item { flex: none; }
+  .logo-item :global(.logo-img) {
+    display: block;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px hsl(220 30% 12% / 0.06), 0 4px 14px -6px hsl(220 30% 12% / 0.18);
+  }
+  @media (min-width: 640px) {
+    .logo-item :global(.logo-img) { width: 72px; height: 72px; border-radius: 20px; }
+    .logo-group { gap: 1.5rem; padding-right: 1.5rem; }
+  }
+  /* Logos sempre coloridos (prova social viva). No desktop, só um leve aumento no hover. */
+  @media (hover: hover) and (pointer: fine) {
+    .logo-item :global(.logo-img) { transition: transform 0.2s ease; }
+    .logo-item:hover :global(.logo-img) { transform: scale(1.06); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .logo-item :global(.logo-img) { transition: none; }
+  }
+  @keyframes logo-scroll {
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .logo-marquee { mask-image: none; }
+    .logo-row { overflow-x: auto; scrollbar-width: thin; padding: 0.25rem 1.25rem 0.5rem; }
+    .logo-track { animation: none; }
+    .logo-copy { display: none; }
+  }
+</style>

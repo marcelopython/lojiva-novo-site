@@ -1,0 +1,442 @@
+---
+import BaseHead from '@/components/seo/BaseHead.astro';
+import Analytics from '@/components/analytics/Analytics.astro';
+import CapturaVendas from '@/components/para-lojas/CapturaVendas.astro';
+import HeroColagem from '@/components/para-lojas/HeroColagem.astro';
+import MiniTela from '@/components/para-lojas/MiniTela.astro';
+import Icon from '@/components/para-lojas/Icon.astro';
+import LogoMarquee from '@/components/ui/LogoMarquee.astro';
+import { PLANS, FISCAL_PLANS, formatBRL, whatsappUrl } from '@/data/plans';
+import { TESTIMONIALS } from '@/data/testimonials';
+import '@/styles/global.css';
+
+const reais = (centavos: number) => formatBRL(centavos).replace(',00', '');
+const plano = (key: string) => PLANS.find((p) => p.key === key)!;
+const essencial = plano('init');
+const profissional = plano('growth');
+const elite = plano('enterprise');
+const fiscal = FISCAL_PLANS[0];
+const precoMinimo = reais(essencial.precoCentavos);
+
+// Dores → solução. Texto da R1, enxugado. Fontes no RESULT-site.md.
+const dores = [
+  {
+    tela: 'fiado' as const,
+    icon: 'book' as const,
+    antes: 'o fiado no caderno',
+    titulo: 'Fiado com limite por cliente',
+    texto: 'O PDV confere o limite de crédito e avisa antes de passar dele. O relatório Limite de fiado mostra quem deve quanto, com PDF.',
+    nota: `A partir do plano ${profissional.nome}`,
+  },
+  {
+    tela: 'caixa' as const,
+    icon: 'wallet' as const,
+    antes: 'o caixa que não bate no fim do dia',
+    titulo: 'Caixa que fecha com conferência',
+    texto: 'Abra o turno, lance sangria e suprimento e, no fechamento, veja o esperado, o contado e a diferença. Relatório em PDF por operador.',
+  },
+  {
+    tela: 'estoque' as const,
+    icon: 'package' as const,
+    antes: 'o sistema diz que tem, a prateleira não',
+    titulo: 'Estoque que baixa na venda',
+    texto: 'Cada venda no PDV baixa o estoque na hora, e toda entrada, saída e ajuste fica registrada. O que chega ao mínimo aparece como estoque baixo.',
+  },
+];
+const doresNota = {
+  antes: 'digitar tudo de novo para tirar a nota',
+  titulo: 'Nota fiscal que sai da própria venda',
+  texto: 'Com o complemento fiscal ativo, a NF-e ou a NFC-e sai da venda no PDV e pode ser emitida automaticamente quando o pagamento é confirmado. É preciso ter certificado digital A1.',
+  nota: `A partir de ${formatBRL(fiscal.precoCentavos)}/mês com ${fiscal.notasIncluidas} notas, ou inclusa no plano ${elite.nome}`,
+};
+
+const pagamentos = [
+  { tela: 'split' as const, icon: 'split' as const, titulo: 'PDV com pagamento dividido', texto: 'Dinheiro, Pix e cartão na mesma venda, com o troco calculado.', selo: `Planos a partir de ${precoMinimo}/mês` },
+  { tela: 'tef' as const, icon: 'card' as const, titulo: 'Maquininha integrada', texto: 'Com o Smart TEF, o PDV manda o valor para a maquininha, sem digitar de novo.', selo: 'Smart TEF: R$ 45/mês' },
+  { tela: 'link' as const, icon: 'link' as const, titulo: 'Link de pagamento', texto: 'Para vender pelo WhatsApp: o cliente paga por Pix, boleto ou cartão.' },
+];
+
+const recursos = [
+  { icon: 'file' as const, texto: 'Emissão de NF-e e NFC-e' },
+  { icon: 'book' as const, texto: 'Fiado e crediário com limite' },
+  { icon: 'barcode' as const, texto: 'Etiqueta de código de barras' },
+  { icon: 'undo' as const, texto: 'Devoluções e trocas' },
+  { icon: 'globe' as const, texto: 'Catálogo online' },
+  { icon: 'chart' as const, texto: 'Relatórios de vendas e estoque' },
+  { icon: 'bag' as const, texto: 'Integração com Shopee' },
+  { icon: 'warehouse' as const, texto: 'Vários locais de estoque' },
+];
+
+// R3: 4 itens visíveis por plano = os mais concretos e diferenciadores (o que o plano tem e o anterior
+// não), com o texto exato de PLANS[i].funcionalidades. A lista completa expande no cartão.
+const destaquesPorPlano: Record<string, string[]> = {
+  init: ['PDV (criar vendas)', 'Gestão de produtos (ilimitado)', 'Gestão de estoque', 'Consolidado diário'],
+  start: ['PDV (criar vendas e orçamentos)', 'Etiqueta de código de barras', 'Compartilhamento de pedido em PDF', 'Cadastro de transportadoras'],
+  growth: ['Crédito para cliente (fiado)', 'Financeiro completo (contas a pagar e receber)', 'Devoluções', 'Clientes inativos (reconquista)'],
+  pro: ['Integração com Shopee', 'Importação de XML de fornecedores', 'Inventário de estoque', 'Transferência entre estoques'],
+  enterprise: ['Emissão de nota fiscal (NF-e / NFC-e)', 'Integrações avançadas', 'Suporte prioritário', 'Configuração avançada da empresa'],
+};
+// O pedido original do Marcelo proíbe prometer comissão nesta página (ajuste da LJV-327): esse item de
+// plans.ts não entra na lista expandida. Ver OPEN_QUESTIONS.md da LJV-326.
+const foraDestaPagina = (item: string) => /comiss/i.test(item);
+const recursosCompletos = (key: string) => plano(key).funcionalidades.filter((f) => !foraDestaPagina(f));
+const limitesDoPlano = (l: { usuarios: number; locaisDeEstoque: number; integracoes: number }) => [
+  `${l.usuarios} ${l.usuarios === 1 ? 'usuário' : 'usuários'}`,
+  `${l.locaisDeEstoque} ${l.locaisDeEstoque === 1 ? 'local de estoque' : 'locais de estoque'}`,
+  l.integracoes === 0 ? 'Sem integrações' : `${l.integracoes} ${l.integracoes === 1 ? 'integração' : 'integrações'}`,
+];
+
+// Depoimentos selecionados por autor, com texto literal de testimonials.ts (a home usa os 4).
+// O da Cia do Jeans Jaraguá fica fora desta página porque cita comissões (nota 1 da REVIEW-R2).
+const depoimento = (author: string) => {
+  const t = TESTIMONIALS.find((d) => d.author === author);
+  if (!t) throw new Error(`Depoimento não encontrado em testimonials.ts: ${author}`);
+  return t;
+};
+const destaque = depoimento('KEKS Company');
+const outros = [depoimento('Selaria MS'), depoimento('Jeanstyle')];
+
+const confianca = [
+  { icon: 'cloud' as const, titulo: 'Dados na nuvem', texto: `Nada fica preso a um computador da loja. A partir do plano ${profissional.nome}, cada pessoa entra com o próprio usuário e as próprias permissões.` },
+  { icon: 'shield' as const, titulo: 'Nota por provedor homologado', texto: 'A nota fiscal é transmitida à SEFAZ por um provedor fiscal homologado.' },
+  { icon: 'building' as const, titulo: 'Empresa com CNPJ', texto: 'Lojiva Software LTDA, CNPJ 42.220.633/0001-55, com sede em Jaraguá/GO.' },
+];
+
+const faq = [
+  { q: 'Preciso de cartão para testar?', a: 'Não. O cadastro não pede cartão. Você informa os dados da loja e confirma o código enviado pelo WhatsApp.' },
+  { q: 'Tem fidelidade?', a: 'Não. Os planos são mensais e você pode cancelar quando quiser, pelo painel ou falando com a equipe da Lojiva.' },
+  { q: 'Quanto custa depois do teste?', a: `Os planos vão de ${precoMinimo} a ${reais(elite.precoCentavos)} por mês. Nota fiscal e Smart TEF são complementos à parte, para quem usa.` },
+  { q: 'Consigo vender fiado e receber Pix?', a: `O PDV aceita dinheiro, Pix, cartão e divisão entre formas de pagamento. O fiado, com limite de crédito por cliente, está a partir do plano ${profissional.nome}.` },
+  { q: 'A Lojiva emite nota fiscal?', a: `Emite NF-e e NFC-e a partir do PDV, com certificado digital A1. Está inclusa no plano ${elite.nome} ou em um plano fiscal a partir de ${formatBRL(fiscal.precoCentavos)}/mês com ${fiscal.notasIncluidas} notas. A NFS-e Nacional depende da adesão do seu município.` },
+  { q: 'Como começo a usar na loja?', a: 'Crie a conta e cadastre primeiro os produtos que mais vendem, com o saldo que você tem hoje na prateleira. Esse saldo inicial é o que deixa o controle de estoque certo desde o primeiro dia.' },
+  { q: 'Funciona sem internet?', a: 'Não. A Lojiva roda na nuvem e precisa de conexão, inclusive no PDV. Para não parar a loja se a internet cair, a recomendação é ter uma conexão de reserva, como um chip 4G ou 5G.' },
+  { q: 'Como falo com alguém da Lojiva?', a: `Pelo WhatsApp da equipe, no fim desta página. No plano ${elite.nome}, o suporte é prioritário.` },
+];
+
+const ctaClass = 'inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-primary px-8 text-[17px] font-semibold text-white shadow-[0_12px_28px_-10px_hsl(217_91%_50%/0.6)] transition-colors hover:bg-primary-deep sm:w-auto';
+const h2 = 'font-display text-[1.875rem] font-bold leading-[1.15] tracking-tight text-[var(--lp-navy)] sm:text-[2.5rem] lg:text-[2.75rem]';
+const sub = 'mt-4 text-[17px] text-slate-600 sm:text-lg';
+const eyebrow = 'inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[14px] font-medium text-[var(--lp-navy)]';
+const cartao = 'rounded-[28px] bg-white shadow-[0_1px_2px_hsl(224_60%_16%/0.04),0_18px_44px_-22px_hsl(224_60%_16%/0.22)]';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <BaseHead title="Gestão para loja que vende todo dia" description="Controle estoque, vendas, caixa, Pix, fiado e nota fiscal em um só lugar, sem depender de planilha." noindex />
+    <script is:inline>
+      const variants = {
+        geral: ['Gestão para loja que vende todo dia', 'Controle estoque, vendas, caixa, Pix, fiado e nota fiscal em um só lugar, sem depender de planilha.'],
+        pdv: ['PDV para vender e fechar o caixa sem retrabalho', 'Venda no balcão, baixe o estoque automaticamente e acompanhe Pix, fiado e nota fiscal na mesma operação.'],
+        estoque: ['Controle de estoque e vendas para sua loja', 'Saiba o que entrou, o que vendeu e o que precisa repor, com caixa, financeiro e nota fiscal no mesmo sistema.'],
+      };
+      const requestedIntent = new URLSearchParams(location.search).get('intent');
+      const landingIntent = requestedIntent === 'pdv' || requestedIntent === 'estoque' ? requestedIntent : 'geral';
+      document.documentElement.dataset.intent = landingIntent;
+      if (landingIntent !== 'geral') document.title = variants[landingIntent][0] + ' | Lojiva';
+    </script>
+    <style is:global>
+      html[data-intent="pdv"] [data-variant="geral"], html[data-intent="estoque"] [data-variant="geral"],
+      html:not([data-intent="pdv"]) [data-variant="pdv"], html:not([data-intent="estoque"]) [data-variant="estoque"] { display: none; }
+      /* Dois valores próprios desta página: navy dos títulos/blocos (não há token tão escuro e azul) e o off-white quente das seções. */
+      :root { --lp-navy: hsl(224 64% 16%); --lp-warm: #faf8f5; }
+    </style>
+    <Analytics />
+  </head>
+  <body class="bg-[var(--lp-warm)] font-sans text-[17px] antialiased">
+    <a href="#conteudo-principal" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Ir para o conteúdo principal</a>
+
+    <!-- 1. Header -->
+    <header class="bg-white">
+      <div class="container-page flex h-16 items-center justify-between sm:h-20">
+        <div class="flex shrink-0 items-center gap-2">
+          <img src="/logo-icon.png" alt="" width="32" height="32" />
+          <img src="/logo-lojiva.svg" alt="Lojiva" width="110" height="28" />
+        </div>
+        <a data-cta="topo" href="/cadastro" class="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-4 text-[15px] font-semibold text-white hover:bg-primary-deep min-[360px]:px-5">Teste grátis<Icon name="arrow-right" class="h-4 w-4 max-[359px]:hidden" /></a>
+      </div>
+    </header>
+
+    <main id="conteudo-principal">
+      <!-- 2. Hero dividido -->
+      <section class="rounded-b-[40px] bg-white sm:rounded-b-[72px]">
+        <div class="container-page grid items-center gap-10 pb-14 pt-6 sm:pb-20 sm:pt-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-24 lg:pt-14">
+          <div>
+            <span class={eyebrow}><Icon name="store" class="h-[18px] w-[18px] text-primary" />PDV para lojas físicas</span>
+            <h1 class="mt-5 font-display text-[2.125rem] font-bold leading-[1.1] tracking-tight text-[var(--lp-navy)] sm:text-5xl lg:text-[3.5rem]">
+              <span data-variant="geral">Gestão para loja que vende todo dia</span>
+              <span data-variant="pdv">PDV para vender e fechar o caixa sem retrabalho</span>
+              <span data-variant="estoque">Controle de estoque e vendas para sua loja</span>
+            </h1>
+            <p class="mt-5 max-w-xl text-[17px] leading-relaxed text-slate-600 sm:text-lg">
+              <span data-variant="geral">Controle estoque, vendas, caixa, Pix, fiado e nota fiscal em um só lugar, sem depender de planilha.</span>
+              <span data-variant="pdv">Venda no balcão, baixe o estoque automaticamente e acompanhe Pix, fiado e nota fiscal na mesma operação.</span>
+              <span data-variant="estoque">Saiba o que entrou, o que vendeu e o que precisa repor, com caixa, financeiro e nota fiscal no mesmo sistema.</span>
+            </p>
+            <div class="mt-7">
+              <a data-cta="principal" href="/cadastro" class={ctaClass}>Começar teste grátis<Icon name="arrow-right" class="h-5 w-5" /></a>
+            </div>
+            <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-medium text-slate-700 sm:text-base" aria-label="Condições do teste">
+              {['Sem cartão', 'Sem fidelidade', `A partir de ${precoMinimo}/mês`].map((item) => (
+                <li class="flex items-center gap-1.5"><Icon name="check" class="h-4 w-4 text-success" strokeWidth={2.6} />{item}</li>
+              ))}
+            </ul>
+          </div>
+          <HeroColagem />
+        </div>
+      </section>
+
+    <!-- 3. Faixa de clientes -->
+    <section class="container-page py-12 sm:py-14" aria-labelledby="clientes">
+      <h2 id="clientes" class="text-center text-[15px] font-semibold text-slate-500">Lojas que já vendem com a Lojiva</h2>
+      <LogoMarquee class="mt-6" label="Lojas clientes da Lojiva" />
+    </section>
+
+    <!-- 4. Dores → solução -->
+    <section class="rounded-b-[40px] rounded-t-[40px] bg-white py-16 sm:rounded-b-[72px] sm:rounded-t-[72px] sm:py-24" aria-labelledby="dores">
+      <div class="container-page">
+        <div class="mx-auto max-w-3xl text-center">
+          <h2 id="dores" class={h2}>Do caderno de fiado ao caixa que não fecha</h2>
+          <p class={sub}>Quatro situações do dia a dia da loja e o que muda quando elas passam pela Lojiva.</p>
+        </div>
+        <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {dores.map((d) => (
+            <article class="flex flex-col overflow-hidden rounded-[28px] bg-[var(--lp-warm)] ring-1 ring-slate-900/5">
+              <div class="h-[280px] bg-gradient-to-br from-accent to-[var(--lp-warm)] px-5 pt-7"><MiniTela tipo={d.tela} /></div>
+              <div class="flex flex-1 flex-col p-6 sm:p-7">
+                <p class="text-[14px] font-medium text-slate-500">Antes: {d.antes}</p>
+                <h3 class="mt-2 flex items-center gap-2.5 font-display text-[1.25rem] font-bold leading-snug text-[var(--lp-navy)]">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-primary shadow-sm"><Icon name={d.icon} /></span>{d.titulo}
+                </h3>
+                <p class="mt-3 text-base leading-relaxed text-slate-600">{d.texto}</p>
+                {d.nota && <span class="mt-4 w-fit rounded-full bg-accent px-3 py-1 text-[14px] font-semibold text-primary-deep">{d.nota}</span>}
+              </div>
+            </article>
+          ))}
+        </div>
+        <article class="mt-5 grid overflow-hidden rounded-[28px] bg-[var(--lp-warm)] ring-1 ring-slate-900/5 lg:mt-6 lg:grid-cols-[1fr_1.15fr]">
+          <div class="h-[230px] bg-gradient-to-br from-accent to-[var(--lp-warm)] px-5 py-6 lg:order-2 lg:h-auto lg:py-8"><MiniTela tipo="nota" /></div>
+          <div class="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+            <p class="text-[14px] font-medium text-slate-500">Antes: {doresNota.antes}</p>
+            <h3 class="mt-2 flex items-center gap-2.5 font-display text-[1.375rem] font-bold leading-snug text-[var(--lp-navy)]">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-primary shadow-sm"><Icon name="file" /></span>{doresNota.titulo}
+            </h3>
+            <p class="mt-3 max-w-xl text-base leading-relaxed text-slate-600">{doresNota.texto}</p>
+            <span class="mt-4 w-fit rounded-full bg-accent px-3 py-1 text-[14px] font-semibold text-primary-deep">{doresNota.nota}</span>
+          </div>
+        </article>
+        <p class="mt-6 text-center text-[14px] text-slate-500">Telas ilustrativas, com os mesmos campos do sistema.</p>
+      </div>
+    </section>
+
+    <!-- 5. Pagamentos na venda -->
+    <section class="container-page py-16 sm:py-24" aria-labelledby="pagamentos">
+      <span class={eyebrow}><Icon name="banknote" class="h-[18px] w-[18px] text-primary" />Recebimento no PDV</span>
+      <h2 id="pagamentos" class={`${h2} mt-5 max-w-2xl`}>Receba do jeito que o cliente quiser pagar</h2>
+      <div class="mt-12 grid gap-8 md:grid-cols-3 md:gap-6">
+        {pagamentos.map((p) => (
+          <article>
+            <div class={`${cartao} h-[260px] overflow-hidden bg-gradient-to-b from-accent/70 to-white px-5 pt-6`}><MiniTela tipo={p.tela} class={p.tela === 'split' ? '' : 'pb-6'} /></div>
+            <h3 class="mt-6 flex items-center gap-2 font-display text-[1.25rem] font-bold text-[var(--lp-navy)]"><Icon name={p.icon} class="h-5 w-5 text-primary" />{p.titulo}</h3>
+            <p class="mt-2 text-base text-slate-600">{p.texto}</p>
+            {p.selo && <span class="mt-3 inline-block rounded-full bg-slate-200/70 px-3 py-1 text-[14px] font-medium text-slate-700">{p.selo}</span>}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- 6. Bloco navy: captura real + recursos -->
+    <section class="container-page pb-16 sm:pb-24" aria-labelledby="recursos">
+      <div class="overflow-hidden rounded-[32px] bg-[linear-gradient(135deg,var(--lp-navy)_0%,var(--lp-navy)_45%,var(--color-primary-deep)_100%)] p-6 text-white sm:rounded-[40px] sm:p-10 lg:p-14">
+        <div class="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+          <div class="order-2 lg:order-1"><CapturaVendas /></div>
+          <div class="order-1 lg:order-2">
+            <h2 id="recursos" class="font-display text-[1.875rem] font-bold leading-[1.15] tracking-tight sm:text-[2.5rem]">Tudo que a loja usa no dia a dia</h2>
+            <ul class="mt-8 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+              {recursos.map((r) => (
+                <li class="flex items-center gap-3 text-base text-white/90">
+                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20"><Icon name={r.icon} class="h-5 w-5" /></span>{r.texto}
+                </li>
+              ))}
+            </ul>
+            <p class="mt-6 text-[15px] text-white/70">Os recursos variam por plano. Veja o que cada um inclui logo abaixo.</p>
+            <div class="mt-7">
+              <a data-cta="meio" href="/cadastro" class={ctaClass}>Começar teste grátis<Icon name="arrow-right" class="h-5 w-5" /></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Depoimentos -->
+    <section class="rounded-[40px] bg-white py-16 sm:rounded-[72px] sm:py-24" aria-labelledby="depoimentos">
+      <div class="container-page">
+        <div class="mx-auto max-w-3xl text-center">
+          <h2 id="depoimentos" class={h2}>Quem usa conta como ficou a loja</h2>
+        </div>
+        <div class="mt-12 grid gap-5 lg:grid-cols-[1.25fr_1fr] lg:gap-6">
+          <figure class="flex flex-col justify-between rounded-[32px] bg-[var(--lp-warm)] p-7 ring-1 ring-slate-900/5 sm:p-10">
+            <Icon name="quote" class="h-10 w-10 text-primary" strokeWidth={1.4} />
+            <blockquote class="mt-6 font-display text-[1.25rem] font-semibold leading-snug text-[var(--lp-navy)] sm:text-[1.625rem]">“{destaque.content}”</blockquote>
+            <figcaption class="mt-8 flex items-center gap-4">
+              <img src={destaque.avatar} alt="" width="56" height="56" loading="lazy" class="h-14 w-14 rounded-full object-cover ring-2 ring-white" />
+              <span><span class="block text-base font-semibold text-[var(--lp-navy)]">{destaque.author}</span><span class="text-[15px] text-slate-500">{destaque.role}</span></span>
+            </figcaption>
+          </figure>
+          <div class="grid gap-5">
+            {outros.map((t) => (
+              <figure class={`${cartao} flex flex-col justify-between p-6 ring-1 ring-slate-900/5`}>
+                <blockquote class="text-base leading-relaxed text-slate-700">“{t.content}”</blockquote>
+                <figcaption class="mt-4 flex items-center gap-3">
+                  <img src={t.avatar} alt="" width="40" height="40" loading="lazy" class="h-10 w-10 rounded-full object-cover" />
+                  <span><span class="block text-[15px] font-semibold text-[var(--lp-navy)]">{t.author}</span><span class="text-[14px] text-slate-500">{t.role}</span></span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Planos -->
+    <section class="container-page py-16 sm:py-24" aria-labelledby="planos">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 id="planos" class={h2}>Quanto custa, sem letra miúda</h2>
+        <p class={sub}>Planos mensais, sem fidelidade. Teste grátis em qualquer um deles.</p>
+      </div>
+      <div class="mt-12 grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
+        {PLANS.map((p) => (
+          <article class={`relative flex flex-col rounded-[28px] p-6 ${p.destaque ? 'bg-[var(--lp-navy)] text-white shadow-[0_24px_50px_-20px_hsl(224_64%_16%/0.6)] lg:-my-3 lg:py-9' : `${cartao}`}`}>
+            {p.destaque && <span class="absolute -top-3 left-6 rounded-full bg-primary px-3 py-1 text-[13px] font-semibold text-white">Mais popular</span>}
+            <h3 class={`font-display text-[1.25rem] font-bold ${p.destaque ? 'text-white' : 'text-[var(--lp-navy)]'}`}>{p.nome}</h3>
+            <p class="mt-4 flex items-baseline gap-1">
+              <span class={`font-display text-[2.25rem] font-bold leading-none tracking-tight ${p.destaque ? 'text-white' : 'text-[var(--lp-navy)]'}`}>{reais(p.precoCentavos)}</span>
+              <span class={p.destaque ? 'text-white/70' : 'text-slate-500'}>/mês</span>
+            </p>
+            <a data-cta="planos" data-plan-id={p.planId} href={`/cadastro?plan_id=${p.planId}`} class={`mt-6 inline-flex min-h-12 items-center justify-center rounded-full px-4 text-[15px] font-semibold transition-colors ${p.destaque ? 'bg-primary text-white hover:bg-primary-glow' : 'bg-accent text-primary-deep hover:bg-primary hover:text-white'}`}>Começar teste grátis</a>
+            <ul class={`mt-6 space-y-2.5 border-t pt-5 text-[15px] lg:min-h-[15rem] ${p.destaque ? 'border-white/15 text-white/90' : 'border-slate-100 text-slate-700'}`}>
+              {destaquesPorPlano[p.key].map((item) => (
+                <li class="flex gap-2"><Icon name="check" class={`mt-0.5 h-4 w-4 shrink-0 ${p.destaque ? 'text-primary-glow' : 'text-success'}`} strokeWidth={2.6} />{item}</li>
+              ))}
+            </ul>
+            <details class="group/rec mt-4">
+              <summary class={`inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-full text-[15px] font-semibold underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden ${p.destaque ? 'text-white' : 'text-primary-deep'}`}>
+                <span class="group-open/rec:hidden">Ver todos os recursos ({recursosCompletos(p.key).length})</span>
+                <span class="hidden group-open/rec:inline">Ocultar recursos</span>
+                <Icon name="plus" class="h-4 w-4 motion-safe:transition-transform group-open/rec:rotate-45" strokeWidth={2.4} />
+              </summary>
+              <div class={`mt-2 border-t pt-4 text-[15px] ${p.destaque ? 'border-white/15 text-white/90' : 'border-slate-100 text-slate-700'}`}>
+                <p class={`text-[13px] font-semibold uppercase tracking-wide ${p.destaque ? 'text-white/70' : 'text-slate-500'}`}>Recursos</p>
+                <ul class="mt-2 space-y-2">
+                  {recursosCompletos(p.key).map((item) => (
+                    <li class="flex gap-2"><Icon name="check" class={`mt-0.5 h-4 w-4 shrink-0 ${p.destaque ? 'text-primary-glow' : 'text-success'}`} strokeWidth={2.6} />{item}</li>
+                  ))}
+                </ul>
+                <p class={`mt-4 text-[13px] font-semibold uppercase tracking-wide ${p.destaque ? 'text-white/70' : 'text-slate-500'}`}>Limites</p>
+                <ul class="mt-2 space-y-2">
+                  {limitesDoPlano(p.limites).map((item) => <li class="flex gap-2"><Icon name="users" class={`mt-0.5 h-4 w-4 shrink-0 ${p.destaque ? 'text-primary-glow' : 'text-primary'}`} />{item}</li>)}
+                </ul>
+              </div>
+            </details>
+          </article>
+        ))}
+      </div>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <div class={`${cartao} flex items-center gap-4 p-5 sm:p-6`}>
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent text-primary"><Icon name="file" /></span>
+          <p class="text-base text-slate-700"><strong class="font-semibold text-[var(--lp-navy)]">Nota fiscal:</strong> a partir de {formatBRL(fiscal.precoCentavos)}/mês com {fiscal.notasIncluidas} notas. Já vem no plano {elite.nome}.</p>
+        </div>
+        <div class={`${cartao} flex items-center gap-4 p-5 sm:p-6`}>
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent text-primary"><Icon name="card" /></span>
+          <p class="text-base text-slate-700"><strong class="font-semibold text-[var(--lp-navy)]">Smart TEF:</strong> R$ 45/mês pela primeira maquininha e R$ 20/mês por adicional.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Confiança -->
+    <section class="rounded-[40px] bg-white py-16 sm:rounded-[72px] sm:py-24" aria-labelledby="confianca">
+      <div class="container-page">
+        <div class="mx-auto max-w-3xl text-center">
+          <h2 id="confianca" class={h2}>Quem está por trás da Lojiva</h2>
+        </div>
+        <div class="mt-12 grid gap-5 md:grid-cols-3 lg:gap-6">
+          {confianca.map((c) => (
+            <article class="relative flex min-h-[280px] flex-col justify-end overflow-hidden rounded-[32px] bg-[linear-gradient(180deg,hsl(217_91%_96%)_0%,hsl(217_70%_88%)_30%,var(--lp-navy)_88%)] p-7 text-white sm:min-h-[340px]">
+              <span class="absolute -right-4 -top-4 text-primary/15"><Icon name={c.icon} class="h-40 w-40" strokeWidth={1.2} /></span>
+              <span class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[var(--lp-navy)] shadow-sm"><Icon name={c.icon} /></span>
+              <h3 class="mt-5 font-display text-[1.375rem] font-bold">{c.titulo}</h3>
+              <p class="mt-2 text-base text-white/85">{c.texto}</p>
+            </article>
+          ))}
+        </div>
+        <p class="mt-6 text-center text-base text-slate-600">O que você precisa saber antes: a Lojiva depende de internet para funcionar.</p>
+      </div>
+    </section>
+
+    <!-- 10. FAQ -->
+    <section class="container-page max-w-3xl py-16 sm:py-24" aria-labelledby="perguntas">
+      <h2 id="perguntas" class={`${h2} text-center`}>Perguntas antes de testar</h2>
+      <div class="mt-10 space-y-3">
+        {faq.map((item) => (
+          <details class="group rounded-[20px] bg-white px-5 shadow-[0_1px_2px_hsl(224_60%_16%/0.04),0_10px_30px_-18px_hsl(224_60%_16%/0.2)] sm:px-6">
+            <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-[1.0625rem] font-semibold text-[var(--lp-navy)] [&::-webkit-details-marker]:hidden">
+              {item.q}
+              <span aria-hidden="true" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-primary motion-safe:transition-transform group-open:rotate-45"><Icon name="plus" class="h-4 w-4" strokeWidth={2.4} /></span>
+            </summary>
+            <p class="pb-5 text-base leading-relaxed text-slate-600">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- 11. CTA final -->
+    <section id="cta-final" class="container-page pb-28 sm:pb-16">
+      <div class="rounded-[32px] bg-[linear-gradient(135deg,var(--lp-navy)_0%,var(--lp-navy)_40%,var(--color-primary-deep)_100%)] px-6 py-14 text-center text-white sm:rounded-[40px] sm:px-10 sm:py-20">
+        <h2 class="mx-auto max-w-3xl font-display text-[1.875rem] font-bold leading-[1.15] tracking-tight sm:text-[2.75rem]">Teste com os produtos da sua loja</h2>
+        <p class="mx-auto mt-4 max-w-xl text-[17px] text-white/85 sm:text-lg">Cadastre os itens que mais vendem, faça uma venda no PDV e veja o estoque baixar.</p>
+        <div class="mt-8">
+          <a data-cta="final" href="/cadastro" class={ctaClass}>Começar teste grátis<Icon name="arrow-right" class="h-5 w-5" /></a>
+        </div>
+        <p class="mt-4 text-base text-white/80">Sem cartão para testar. Sem fidelidade. Planos a partir de {precoMinimo}/mês.</p>
+        <p class="mt-8 text-base text-white/80">Quer conversar antes? <a href={whatsappUrl()} class="inline-flex min-h-11 items-center gap-1.5 font-semibold text-white underline underline-offset-4"><Icon name="message" class="h-4 w-4" />Fale com a Lojiva no WhatsApp</a></p>
+      </div>
+      <p class="mt-8 text-center text-[14px] text-slate-500">Lojiva Software LTDA · CNPJ 42.220.633/0001-55 · Jaraguá/GO</p>
+    </section>
+    </main>
+
+    <!-- 12. CTA no polegar: só no celular, depois que o CTA do topo sai da tela; some no CTA final -->
+    <div id="cta-fixo" hidden class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-soft backdrop-blur sm:hidden">
+      <a data-cta="fixo" href="/cadastro" class="flex min-h-12 w-full items-center justify-center rounded-full bg-primary text-base font-semibold text-white hover:bg-primary-deep">Começar teste grátis</a>
+      <p class="mt-1.5 text-center text-sm text-slate-500">Sem cartão · Sem fidelidade</p>
+    </div>
+
+    <script is:inline>
+      const destination = '/cadastro' + location.search;
+      for (const link of document.querySelectorAll('[data-cta]')) {
+        if (link.dataset.planId) {
+          // Cartão de plano: todos os params da URL (utm, gclid, intent…) + o plan_id do cartão.
+          const params = new URLSearchParams(location.search);
+          params.set('plan_id', link.dataset.planId);
+          link.href = '/cadastro?' + params.toString();
+        } else {
+          link.href = destination;
+        }
+        link.addEventListener('click', () => window.lojivaTrack?.ctaClick(link.textContent.trim(), { intent: landingIntent, cta_position: link.dataset.cta }));
+      }
+      window.gtag?.('event', 'landing_view', { intent: landingIntent });
+    </script>
+    <script is:inline>
+      (() => {
+        const bar = document.getElementById('cta-fixo');
+        const hero = document.querySelector('[data-cta="principal"]');
+        const final = document.getElementById('cta-final');
+        if (!bar || !hero || !final || !('IntersectionObserver' in window)) return;
+        let heroVisible = true;
+        let finalVisible = false;
+        const update = () => { bar.hidden = heroVisible || finalVisible; };
+        new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting || entry.boundingClientRect.top > 0; update(); }).observe(hero);
+        new IntersectionObserver(([entry]) => { finalVisible = entry.isIntersecting; update(); }).observe(final);
+      })();
+    </script>
+  </body>
+</html>
