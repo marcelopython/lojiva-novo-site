@@ -7,18 +7,196 @@ const breadcrumbs = [
   { name: 'Início', url: '/' },
   { name: 'Termos de uso', url: '/termos' },
 ];
+
+const contatoUrl = whatsappUrl('Olá! Tenho uma dúvida sobre os termos de uso da Lojiva.');
+
+type Secao = { id: string; titulo: string; clausulas: string[] };
+
+// Textos estáticos do próprio repositório; set:html só para permitir links internos e negrito.
+const secoes: Secao[] = [
+  {
+    id: 'aceite',
+    titulo: 'Aceite e validade jurídica',
+    clausulas: [
+      'Estes Termos de Uso regulam a utilização do sistema Lojiva. Ao concluir o cadastro em <a href="/cadastro">/cadastro</a> e concordar com estes termos, a pessoa física ou jurídica que contrata o serviço (o <strong>Licenciado</strong>) declara que leu, entendeu e aceita todas as condições aqui descritas.',
+      'O aceite é feito por meio eletrônico e tem a mesma validade de uma assinatura em papel. No momento do aceite, a Lojiva registra a data, o horário, o endereço IP de origem e a versão dos termos aceita, e esse registro pode ser usado como prova da contratação.',
+      'Trata-se de um contrato de adesão: as condições são as mesmas para todos os licenciados e ficam disponíveis publicamente nesta página antes da contratação.',
+      'Quem aceita estes termos em nome de uma empresa declara ter poderes para representá-la.',
+    ],
+  },
+  {
+    id: 'objeto',
+    titulo: 'Objeto',
+    clausulas: [
+      'A Lojiva concede ao Licenciado uma licença de uso do sistema de gestão (ERP) Lojiva, oferecido como serviço pela internet (SaaS) e voltado a lojas físicas e online, atacado e varejo.',
+      'A licença é não exclusiva, intransferível e revogável nas hipóteses previstas nestes termos. Ela não transfere ao Licenciado a propriedade do software nem o direito de sublicenciá-lo.',
+      'O serviço inclui o acesso às funcionalidades do plano contratado, as atualizações liberadas pela Lojiva durante a vigência e o suporte ao uso do sistema pelos canais oficiais de atendimento.',
+    ],
+  },
+  {
+    id: 'planos',
+    titulo: 'Planos e valores',
+    clausulas: [
+      'Os planos disponíveis, as funcionalidades de cada um e os respectivos valores estão publicados na página de <a href="/precos">preços</a>.',
+      'A cobrança dos planos é mensal e recorrente, pela forma de pagamento escolhida pelo Licenciado na contratação.',
+      'Módulos adicionais, como a Maquininha, usuários extras, rastreio de envios e outros recursos opcionais, são cobrados à parte e somente quando o Licenciado os contrata.',
+      'Os valores podem ser reajustados. Todo reajuste será comunicado com pelo menos 30 (trinta) dias de antecedência, e o Licenciado que não concordar pode cancelar a assinatura antes da nova cobrança, sem qualquer ônus.',
+    ],
+  },
+  {
+    id: 'teste',
+    titulo: 'Período de teste',
+    clausulas: [
+      'Novos cadastros têm direito a um período de teste gratuito de 7 (sete) dias, para conhecer o sistema antes de contratar um plano pago.',
+      'O período de teste é limitado a um por CPF ou CNPJ. A Lojiva pode recusar ou encerrar testes abertos em duplicidade para o mesmo titular.',
+      'Ao final do teste, a continuidade do acesso depende da contratação de um plano.',
+    ],
+  },
+  {
+    id: 'obrigacoes-lojiva',
+    titulo: 'Obrigações da Lojiva',
+    clausulas: [
+      'Manter o sistema disponível de forma estável e segura, com os cuidados técnicos razoáveis para proteger o acesso e os dados armazenados.',
+      'Prestar suporte ao uso do sistema pelos canais oficiais de atendimento.',
+      'Fazer cópias de segurança (backups) periódicas dos dados armazenados na plataforma.',
+      'Tratar os dados pessoais inseridos pelo Licenciado na condição de <strong>Operadora</strong>, nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD), seguindo as instruções do Licenciado e as finalidades do serviço.',
+      'A Lojiva não responde por falhas causadas por: (a) problemas de conexão com a internet, equipamentos, redes ou infraestrutura do próprio Licenciado; (b) caso fortuito ou força maior; e (c) indisponibilidade ou instabilidade de serviços de terceiros dos quais o sistema depende, como SEFAZ, prefeituras, provedores de emissão fiscal, gateways e instituições de pagamento, marketplaces, Meta/WhatsApp e transportadoras.',
+    ],
+  },
+  {
+    id: 'obrigacoes-licenciado',
+    titulo: 'Obrigações do Licenciado',
+    clausulas: [
+      'Usar o sistema apenas para fins lícitos, de acordo com estes termos e com a legislação aplicável.',
+      'Manter os pagamentos em dia, conforme o plano e os módulos contratados.',
+      'Guardar com sigilo as senhas de acesso e responder pelos usuários que cadastrar na sua conta, pelas permissões que conceder a cada um e pelas ações que eles realizarem no sistema.',
+      'Atuar como <strong>Controlador</strong> dos dados pessoais de seus clientes, colaboradores e demais pessoas cadastradas no sistema, sendo responsável por ter base legal para tratar esses dados e por atender às solicitações dos titulares.',
+      'Ao cadastrar dados de menores de 18 (dezoito) anos, obter o consentimento específico de pelo menos um dos pais ou do responsável legal, conforme o art. 14 da LGPD.',
+    ],
+  },
+  {
+    id: 'clausulas-especificas',
+    titulo: 'Cláusulas específicas da Lojiva',
+    clausulas: [
+      '<strong>Documentos fiscais (NF-e, NFC-e e NFS-e).</strong> A Lojiva é uma ferramenta de emissão de documentos fiscais. O Licenciado é o único responsável pelas informações fiscais que cadastra, como regime tributário, NCM, CFOP, CST/CSOSN, alíquotas, série e numeração, pelo certificado digital e sua validade, e por seguir a orientação do seu contador. A Lojiva não responde por autuações decorrentes do cadastro fiscal informado pelo Licenciado.',
+      '<strong>Pagamentos e Maquininha.</strong> As transações de pagamento são processadas por instituições de pagamento parceiras (por exemplo, Pagar.me e Stone) e estão sujeitas aos termos dessas instituições. Taxas, prazos de repasse, estornos e chargebacks seguem as regras do provedor. A Lojiva não é instituição financeira.',
+      '<strong>Integrações.</strong> As integrações com marketplaces, WhatsApp/Meta, transportadoras e emissores de etiquetas dependem de APIs de terceiros, que podem mudar ou ficar fora do ar. O Licenciado deve cumprir as políticas de cada plataforma integrada. Valores de frete e de etiquetas são definidos pelo respectivo provedor.',
+      '<strong>Estoque, financeiro e relatórios.</strong> Saldos de estoque, lançamentos financeiros, indicadores e relatórios são calculados a partir dos dados lançados pelo Licenciado e por seus usuários. A conferência dessas informações cabe ao Licenciado.',
+    ],
+  },
+  {
+    id: 'dados',
+    titulo: 'Proteção de dados e portabilidade',
+    clausulas: [
+      'Os dados inseridos pelo Licenciado são usados exclusivamente para a prestação do serviço, nos limites destes termos e da <a href="/privacidade">Política de Privacidade</a>.',
+      'Ao término da contratação, o Licenciado pode solicitar a exportação dos seus dados em formato estruturado, no prazo de até 90 (noventa) dias contados do encerramento.',
+      'Encerrado esse prazo, os dados podem ser excluídos ou anonimizados, ressalvadas as informações que a Lojiva precise manter para cumprir obrigação legal.',
+      'Em caso de incidente de segurança que possa afetar os dados do Licenciado, a Lojiva o notificará em até 3 (três) dias úteis contados da ciência do incidente.',
+      'O canal de atendimento ao titular de dados e ao encarregado pelo tratamento de dados pessoais (DPO) da Lojiva é o e-mail <a href="mailto:contato@lojiva.com.br">contato@lojiva.com.br</a>.',
+    ],
+  },
+  {
+    id: 'responsabilidade',
+    titulo: 'Responsabilidade',
+    clausulas: [
+      'A Lojiva responde pelos danos decorrentes de falha comprovada do serviço que presta, observadas as excludentes da cláusula 5.5 e as responsabilidades do Licenciado descritas nas seções 6 e 7.',
+      'A indisponibilidade do sistema causada por falha da Lojiva dá ao Licenciado direito a abatimento proporcional ao período indisponível, aplicado na fatura seguinte.',
+    ],
+  },
+  {
+    id: 'cancelamento',
+    titulo: 'Cancelamento, suspensão e rescisão',
+    clausulas: [
+      'O Licenciado pode cancelar a assinatura quando quiser, sem multa. O acesso continua liberado até o fim do mês já pago.',
+      'Como a cobrança é mensal, não há reembolso do mês em curso no momento do cancelamento.',
+      'Em caso de atraso no pagamento, o sistema passa a exibir avisos a partir do 20º (vigésimo) dia de atraso, e o acesso é bloqueado a partir do 31º (trigésimo primeiro) dia.',
+      'O acesso é restabelecido após a confirmação do pagamento. O bloqueio por inadimplência não apaga os dados do Licenciado.',
+      'A Lojiva pode rescindir a contratação se o Licenciado violar estes termos, mediante aviso prévio que informe o motivo.',
+    ],
+  },
+  {
+    id: 'propriedade',
+    titulo: 'Propriedade intelectual',
+    clausulas: [
+      'O software, a marca Lojiva, a identidade visual e os demais conteúdos da plataforma pertencem à Lojiva Software LTDA.',
+      'É proibido fazer engenharia reversa, descompilar, copiar, revender, sublicenciar ou ceder o sistema, bem como acessá-lo por meios automatizados (robôs, scrapers ou scripts) sem autorização da Lojiva.',
+      'Os dados lançados pelo Licenciado no sistema pertencem ao Licenciado.',
+    ],
+  },
+  {
+    id: 'disposicoes-gerais',
+    titulo: 'Disposições gerais',
+    clausulas: [
+      'A Lojiva pode alterar estes termos. As alterações serão comunicadas com pelo menos 30 (trinta) dias de antecedência, e o Licenciado que não concordar pode cancelar a assinatura sem ônus antes de elas entrarem em vigor.',
+      'A tolerância de qualquer das partes com o descumprimento de uma obrigação não significa renúncia nem novação, e não impede que o cumprimento seja exigido depois.',
+    ],
+  },
+  {
+    id: 'foro',
+    titulo: 'Foro',
+    clausulas: [
+      'Quando a relação entre as partes for de consumo, fica eleito o foro da comarca do domicílio do Licenciado.',
+      'Nos demais casos, fica eleito o foro da comarca de Jaraguá, Goiás.',
+    ],
+  },
+];
 ---
 
-<BaseLayout title="Termos de uso" description="Termos de uso da Lojiva." noindex>
+<BaseLayout
+  title="Termos de uso"
+  description="Termos de Uso da Lojiva: licença do ERP, planos mensais, teste grátis de 7 dias, emissão fiscal, pagamentos, integrações, proteção de dados (LGPD), cancelamento e foro."
+>
   <Breadcrumbs items={breadcrumbs} />
-  <section class="container-page mx-auto max-w-2xl pb-20 pt-4">
-    <h1 class="font-display text-3xl font-bold text-foreground">Termos de uso</h1>
-    <p class="mt-4 text-muted-foreground">
-      Esta página está em elaboração pela equipe jurídica da Lojiva. Para dúvidas sobre contratação, cancelamento ou
-      uso do sistema, fale diretamente com a nossa equipe.
-    </p>
-    <p class="mt-4 text-sm text-muted-foreground">
-      Contato: <a href={whatsappUrl('Olá! Tenho uma dúvida sobre os termos de uso da Lojiva.')} class="text-primary underline">WhatsApp da Lojiva</a>
-    </p>
+
+  <section class="container-page pb-20 pt-4">
+    <div class="mx-auto max-w-3xl">
+      <header>
+        <h1 class="font-display text-3xl font-bold text-foreground sm:text-4xl">Termos de uso</h1>
+        <p class="mt-3 text-sm text-muted-foreground">Versão 1.0, em vigor desde 25 de dezembro de 2026.</p>
+        <p class="mt-4 text-muted-foreground">
+          Estes termos descrevem as regras para usar a Lojiva: o que a Lojiva oferece, o que cabe a quem contrata,
+          como funcionam cobrança, teste e cancelamento, e como os dados são tratados.
+        </p>
+      </header>
+
+      <nav aria-label="Índice dos termos de uso" class="mt-8 rounded-xl border border-border bg-card p-5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Nesta página</p>
+        <ol class="mt-3 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
+          {secoes.map((s, i) => (
+            <li>
+              <a href={`#${s.id}`} class="text-foreground hover:text-primary hover:underline">
+                <span class="tabular-nums text-muted-foreground">{i + 1}.</span> {s.titulo}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="prose-content mt-4 max-w-3xl">
+        {secoes.map((s, i) => (
+          <section id={s.id} class="scroll-mt-24">
+            <h2>{i + 1}. {s.titulo}</h2>
+            {s.clausulas.map((c, j) => (
+              <p>
+                <span class="mr-1 font-semibold tabular-nums text-foreground">{i + 1}.{j + 1}.</span>
+                <Fragment set:html={c} />
+              </p>
+            ))}
+          </section>
+        ))}
+      </div>
+
+      <footer class="mt-12 rounded-xl border border-border bg-card p-5 text-sm text-muted-foreground">
+        <p>
+          <strong class="text-foreground">Licenciante:</strong> Lojiva Software LTDA, CNPJ 42.220.633/0001-55, Jaraguá — GO.
+        </p>
+        <p class="mt-2">Versão 1.0, em vigor desde 25 de dezembro de 2026.</p>
+        <p class="mt-2">
+          Dúvidas sobre estes termos:
+          <a href="mailto:contato@lojiva.com.br" class="text-primary underline">contato@lojiva.com.br</a> ou
+          <a href={contatoUrl} target="_blank" rel="noopener" class="text-primary underline">WhatsApp da Lojiva</a>.
+        </p>
+      </footer>
+    </div>
   </section>
 </BaseLayout>

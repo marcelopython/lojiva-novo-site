@@ -33,9 +33,7 @@ export default defineConfig({
       filter: (page) =>
         !page.includes('/api/') &&
         !page.includes('/cadastro') &&
-        !page.includes('/afiliado') &&
-        !page.includes('/termos') &&
-        !page.includes('/privacidade'),
+        !page.includes('/afiliado'),
       serialize: (item) => {
         const pathname = new URL(item.url).pathname.replace(/\/$/, '') || '/';
         const updatedAt = contentDates.get(pathname);

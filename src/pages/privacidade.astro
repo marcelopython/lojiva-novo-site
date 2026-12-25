@@ -7,18 +7,197 @@ const breadcrumbs = [
   { name: 'Início', url: '/' },
   { name: 'Política de privacidade', url: '/privacidade' },
 ];
+
+const contatoUrl = whatsappUrl('Olá! Tenho uma dúvida sobre a política de privacidade da Lojiva.');
+const email = '<a href="mailto:contato@lojiva.com.br">contato@lojiva.com.br</a>';
+
+type Secao = { id: string; titulo: string; clausulas: string[] };
+
+// Textos estáticos do próprio repositório; set:html só para permitir links e negrito.
+// A seção de cookies reflete o que o site grava de fato (BaseLayout.astro, Analytics.astro,
+// SignupForm.tsx e AffiliatePanel.tsx). Ao incluir ou remover um cookie/armazenamento, atualize aqui.
+const secoes: Secao[] = [
+  {
+    id: 'apresentacao',
+    titulo: 'Apresentação',
+    clausulas: [
+      'Esta Política de Privacidade explica como a Lojiva Software LTDA (<strong>Lojiva</strong>) trata dados pessoais no site lojiva.com.br e no sistema de gestão Lojiva, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).',
+      'Ela complementa os <a href="/termos">Termos de Uso</a>. Os termos com inicial maiúscula usados aqui, como <strong>Licenciado</strong>, têm o mesmo significado que lá.',
+    ],
+  },
+  {
+    id: 'papeis',
+    titulo: 'Papéis da Lojiva no tratamento de dados',
+    clausulas: [
+      '<strong>Lojiva como Controladora.</strong> A Lojiva decide como tratar os dados das pessoas que visitam o site, se cadastram e contratam o sistema — os lojistas e seus representantes — e é responsável por esses dados.',
+      '<strong>Lojiva como Operadora.</strong> Os dados que o Licenciado lança no sistema sobre terceiros — como seus clientes finais, colaboradores, fornecedores, pedidos e notas fiscais — são tratados pela Lojiva apenas em nome do Licenciado e conforme suas instruções. Nesses casos, o <strong>Controlador é o Licenciado</strong>, que define as finalidades e a base legal do tratamento.',
+    ],
+  },
+  {
+    id: 'dados-coletados',
+    titulo: 'Dados que coletamos como Controladora',
+    clausulas: [
+      '<strong>Cadastro.</strong> No cadastro em <a href="/cadastro">/cadastro</a> coletamos nome, e-mail, número de WhatsApp, CPF ou CNPJ e senha. O número de WhatsApp é usado também para enviar o código de verificação da conta.',
+      '<strong>Cobrança da assinatura.</strong> Dados necessários para cobrar o plano e os módulos contratados, como plano escolhido, histórico de faturas e informações de pagamento processadas pela instituição de pagamento responsável.',
+      '<strong>Uso do sistema.</strong> Registros de acesso ao sistema, como data, horário e endereço IP, além do registro de aceite dos Termos de Uso.',
+      '<strong>Navegação no site.</strong> Páginas visitadas, origem da visita (por exemplo, parâmetros de campanha como <code>utm_source</code> e identificadores de clique de anúncios), dispositivo e navegador, coletados pelos cookies e ferramentas descritos na seção 6.',
+      '<strong>Atendimento.</strong> Mensagens e informações que você envia ao falar com a Lojiva por WhatsApp ou e-mail.',
+    ],
+  },
+  {
+    id: 'finalidades',
+    titulo: 'Para que usamos os dados',
+    clausulas: [
+      'Criar e manter a conta, verificar a identidade do responsável e permitir o acesso ao sistema (execução de contrato).',
+      'Cobrar a assinatura, emitir documentos de cobrança e cumprir obrigações fiscais e contábeis (execução de contrato e cumprimento de obrigação legal).',
+      'Prestar suporte e responder solicitações (execução de contrato e legítimo interesse).',
+      'Manter a segurança do sistema, prevenir fraudes e o uso de mais de um período de teste pelo mesmo CPF ou CNPJ (legítimo interesse e cumprimento de obrigação legal).',
+      'Medir o desempenho do site e das campanhas de divulgação, e identificar a origem de cadastros vindos de parceiros afiliados (legítimo interesse).',
+      'Enviar comunicações sobre a conta, a assinatura e mudanças nestes documentos.',
+    ],
+  },
+  {
+    id: 'compartilhamento',
+    titulo: 'Compartilhamento de dados',
+    clausulas: [
+      'A Lojiva <strong>não vende dados pessoais</strong>. Os dados são compartilhados apenas com fornecedores e parceiros necessários para prestar o serviço, que atuam como operadores ou suboperadores:',
+      '<strong>Hospedagem e infraestrutura em nuvem</strong>, onde o site, o sistema e os bancos de dados são executados e armazenados.',
+      '<strong>Provedores de emissão fiscal, SEFAZ e prefeituras</strong>, para emitir e transmitir NF-e, NFC-e e NFS-e quando o Licenciado usa esses recursos.',
+      '<strong>Instituições de pagamento</strong> (como Pagar.me e Stone), para processar a cobrança da assinatura e as transações da Maquininha.',
+      '<strong>Meta/WhatsApp</strong>, para verificação de cadastro, atendimento e, quando o Licenciado ativa a integração, comunicação com os clientes dele.',
+      '<strong>Marketplaces e transportadoras</strong>, somente quando o Licenciado ativa a integração correspondente.',
+      '<strong>Ferramentas de análise e publicidade</strong> do site (Google Analytics, Meta e Microsoft Clarity), conforme a seção 6.',
+      'Os dados também podem ser compartilhados com autoridades públicas quando houver obrigação legal, regulatória ou ordem judicial.',
+    ],
+  },
+  {
+    id: 'cookies',
+    titulo: 'Cookies e armazenamento no navegador',
+    clausulas: [
+      'As ferramentas de análise e publicidade do site — <strong>Google Analytics 4</strong>, <strong>Meta Pixel</strong> (com envio de eventos pelo servidor) e <strong>Microsoft Clarity</strong> — são carregadas somente no site em produção (lojiva.com.br). Cada uma pode gravar seus próprios cookies, conforme a política do respectivo fornecedor.',
+      'Dados de contato enviados à Meta para medir conversões, como e-mail, telefone e nome, são transformados em código irreversível (hash SHA-256) antes do envio pelo servidor.',
+      '<strong>Cookies gravados pela Lojiva:</strong> <code>lojiva_ref</code> (código do parceiro afiliado que indicou a visita, válido por 90 dias); <code>lj_vid</code> (identificador anônimo do visitante, válido por 1 ano); <code>_fbp</code> e <code>_fbc</code> (identificadores usados pela Meta para medir anúncios, válidos por 90 dias).',
+      '<strong>Armazenamento local (localStorage):</strong> <code>lj_first_touch</code> e <code>lj_last_touch</code> (origem da primeira e da última visita com parâmetros de campanha, enviadas junto com o cadastro); <code>lj_trial_started_*</code> (marca que evita registrar o mesmo início de teste duas vezes); e <code>lojiva_affiliate_session</code> (sessão do parceiro afiliado no painel de afiliados).',
+      '<strong>Armazenamento de sessão (sessionStorage):</strong> <code>lj_sign_up_start_sent</code> e <code>lj_meta_contact</code> (controle do evento de início de cadastro durante a visita; apagados ao fechar o navegador).',
+      'Você pode apagar ou bloquear cookies e o armazenamento local nas configurações do navegador. O site continua funcionando, mas a atribuição de campanhas e de afiliados pode deixar de ser registrada.',
+    ],
+  },
+  {
+    id: 'transferencia-internacional',
+    titulo: 'Transferência internacional',
+    clausulas: [
+      'Alguns fornecedores, como os de nuvem e de análise, podem armazenar ou processar dados em servidores fora do Brasil. Nesses casos, a Lojiva busca fornecedores que ofereçam grau de proteção adequado, nos termos dos arts. 33 a 36 da LGPD.',
+    ],
+  },
+  {
+    id: 'retencao',
+    titulo: 'Retenção e exclusão',
+    clausulas: [
+      'Os dados são mantidos enquanto a conta existir e forem necessários para as finalidades desta política.',
+      'Após o término da contratação, o Licenciado tem até 90 (noventa) dias para solicitar a exportação dos seus dados, conforme os <a href="/termos">Termos de Uso</a>. Depois desse prazo, os dados são excluídos ou anonimizados.',
+      'Ficam ressalvados os dados que a lei obriga a guardar, como registros de acesso a aplicações por 6 (seis) meses (art. 15 do Marco Civil da Internet) e documentos fiscais e contábeis pelo prazo de 5 (cinco) anos previsto na legislação tributária.',
+    ],
+  },
+  {
+    id: 'direitos',
+    titulo: 'Direitos do titular',
+    clausulas: [
+      'Nos termos do art. 18 da LGPD, o titular pode solicitar: confirmação da existência de tratamento; acesso aos dados; correção de dados incompletos, inexatos ou desatualizados; anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desconformidade com a lei; portabilidade; eliminação de dados tratados com base no consentimento; informação sobre com quem os dados foram compartilhados; informação sobre a possibilidade de não consentir e suas consequências; e revogação do consentimento.',
+      `As solicitações sobre dados em que a Lojiva é Controladora devem ser enviadas para ${email}. A Lojiva responde em até 15 (quinze) dias.`,
+      'Se você é cliente, colaborador ou fornecedor de uma loja que usa a Lojiva, o Controlador dos seus dados é essa loja: procure-a diretamente. A Lojiva apoia o Licenciado no atendimento a essas solicitações.',
+      'O titular também pode apresentar reclamação à Autoridade Nacional de Proteção de Dados (ANPD).',
+    ],
+  },
+  {
+    id: 'seguranca',
+    titulo: 'Segurança e incidentes',
+    clausulas: [
+      'A Lojiva adota medidas técnicas e administrativas para proteger os dados contra acessos não autorizados, perda, alteração ou divulgação indevida, como controle de acesso por usuário e permissão, conexões criptografadas e cópias de segurança periódicas.',
+      'Nenhum sistema é totalmente imune a incidentes. Se ocorrer um incidente de segurança que possa trazer risco ou dano relevante, a Lojiva comunicará os Licenciados afetados em até 3 (três) dias úteis contados da ciência do incidente e, quando exigido, a ANPD.',
+    ],
+  },
+  {
+    id: 'menores',
+    titulo: 'Crianças e adolescentes',
+    clausulas: [
+      'O site e o sistema são destinados a empresas e a pessoas maiores de 18 (dezoito) anos. A Lojiva não coleta intencionalmente, como Controladora, dados de menores de idade.',
+      'Quando o Licenciado cadastrar no sistema dados de menores de 18 anos, cabe a ele obter o consentimento de um dos pais ou do responsável legal, conforme o art. 14 da LGPD.',
+    ],
+  },
+  {
+    id: 'alteracoes',
+    titulo: 'Alterações desta política',
+    clausulas: [
+      'Esta política pode ser atualizada. Mudanças relevantes serão comunicadas aos Licenciados com antecedência, pelo sistema ou pelos contatos cadastrados, e a versão vigente estará sempre publicada nesta página.',
+    ],
+  },
+  {
+    id: 'encarregado',
+    titulo: 'Encarregado e contato',
+    clausulas: [
+      `O canal do encarregado pelo tratamento de dados pessoais (DPO) da Lojiva é o e-mail ${email}.`,
+      'Dúvidas gerais também podem ser enviadas pelo WhatsApp da Lojiva, indicado no rodapé desta página.',
+    ],
+  },
+];
 ---
 
-<BaseLayout title="Política de privacidade" description="Política de privacidade da Lojiva." noindex>
+<BaseLayout
+  title="Política de privacidade"
+  description="Política de Privacidade da Lojiva: dados coletados, papéis de controladora e operadora (LGPD), compartilhamento, cookies, retenção, direitos do titular e contato do encarregado."
+>
   <Breadcrumbs items={breadcrumbs} />
-  <section class="container-page mx-auto max-w-2xl pb-20 pt-4">
-    <h1 class="font-display text-3xl font-bold text-foreground">Política de privacidade</h1>
-    <p class="mt-4 text-muted-foreground">
-      Esta página está em elaboração pela equipe jurídica da Lojiva. Para dúvidas sobre tratamento de dados pessoais,
-      fale diretamente com a nossa equipe.
-    </p>
-    <p class="mt-4 text-sm text-muted-foreground">
-      Contato: <a href={whatsappUrl('Olá! Tenho uma dúvida sobre a política de privacidade da Lojiva.')} class="text-primary underline">WhatsApp da Lojiva</a>
-    </p>
+
+  <section class="container-page pb-20 pt-4">
+    <div class="mx-auto max-w-3xl">
+      <header>
+        <h1 class="font-display text-3xl font-bold text-foreground sm:text-4xl">Política de privacidade</h1>
+        <p class="mt-3 text-sm text-muted-foreground">Versão 1.0, em vigor desde 25 de dezembro de 2026.</p>
+        <p class="mt-4 text-muted-foreground">
+          Como a Lojiva coleta, usa, compartilha e protege dados pessoais no site e no sistema, e como você pode
+          exercer os seus direitos.
+        </p>
+      </header>
+
+      <nav aria-label="Índice da política de privacidade" class="mt-8 rounded-xl border border-border bg-card p-5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Nesta página</p>
+        <ol class="mt-3 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
+          {secoes.map((s, i) => (
+            <li>
+              <a href={`#${s.id}`} class="text-foreground hover:text-primary hover:underline">
+                <span class="tabular-nums text-muted-foreground">{i + 1}.</span> {s.titulo}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="prose-content mt-4 max-w-3xl">
+        {secoes.map((s, i) => (
+          <section id={s.id} class="scroll-mt-24">
+            <h2>{i + 1}. {s.titulo}</h2>
+            {s.clausulas.map((c, j) => (
+              <p>
+                <span class="mr-1 font-semibold tabular-nums text-foreground">{i + 1}.{j + 1}.</span>
+                <Fragment set:html={c} />
+              </p>
+            ))}
+          </section>
+        ))}
+      </div>
+
+      <footer class="mt-12 rounded-xl border border-border bg-card p-5 text-sm text-muted-foreground">
+        <p>
+          <strong class="text-foreground">Controladora:</strong> Lojiva Software LTDA, CNPJ 42.220.633/0001-55, Jaraguá — GO.
+        </p>
+        <p class="mt-2">Versão 1.0, em vigor desde 25 de dezembro de 2026.</p>
+        <p class="mt-2">
+          Contato:
+          <a href="mailto:contato@lojiva.com.br" class="text-primary underline">contato@lojiva.com.br</a> ou
+          <a href={contatoUrl} target="_blank" rel="noopener" class="text-primary underline">WhatsApp da Lojiva</a>.
+          Veja também os <a href="/termos" class="text-primary underline">Termos de Uso</a>.
+        </p>
+      </footer>
+    </div>
   </section>
 </BaseLayout>

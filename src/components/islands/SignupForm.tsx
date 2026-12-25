@@ -356,7 +356,11 @@ export default function SignupForm() {
           {isSubmitting ? 'Enviando...' : 'Criar minha conta'}
         </button>
         <p className="text-center text-xs text-muted-foreground">
-          Ao continuar, você concorda com os termos de uso da Lojiva.
+          Ao continuar, você concorda com os{' '}
+          <a href="/termos" target="_blank" rel="noopener" className="text-primary underline hover:text-primary-deep">
+            termos de uso da Lojiva
+          </a>
+          .
         </p>
       </form>
     </div>
