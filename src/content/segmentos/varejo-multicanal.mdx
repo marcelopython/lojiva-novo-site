@@ -1,19 +1,19 @@
 ---
 title: "Varejo multicanal"
 description: "Sistema de gestão para varejo multicanal: loja física, catálogo online e marketplaces vendendo a partir do mesmo estoque."
-updatedAt: 2026-12-08
+updatedAt: 2026-12-27
 relatedFeatures: ["controle-de-estoque", "catalogo-online", "link-de-pagamento", "multi-loja", "pdv"]
 relatedSegments: ["loja-de-roupas-e-moda", "atacado-e-representantes"]
-relatedIntegrations: ["nuvemshop"]
+relatedIntegrations: ["shopee", "mercado-livre", "tiktok-shop", "nuvemshop"]
 relatedGuides: ["como-controlar-estoque-de-loja-de-roupas"]
 relatedGlossary: ["sku"]
 faq:
   - question: "O estoque fica sincronizado entre loja física, catálogo online e marketplaces?"
-    answer: "Sim. Uma venda em qualquer canal — PDV, catálogo online, Shopee ou Nuvemshop — baixa o mesmo estoque, evitando vender um produto que já não existe mais."
+    answer: "Sim. Uma venda em qualquer canal — PDV, catálogo online, Shopee, Mercado Livre, TikTok Shop ou Nuvemshop — baixa o mesmo estoque, evitando vender um produto que já não existe mais."
   - question: "Preciso cadastrar o produto separadamente em cada canal?"
     answer: "Não. O produto é cadastrado uma vez na Lojiva e relacionado aos anúncios de cada marketplace através do mapeamento de anúncios."
   - question: "Quais marketplaces a Lojiva integra hoje?"
-    answer: "Shopee e Nuvemshop têm integração disponível hoje, com sincronização de estoque e centralização de pedidos."
+    answer: "Shopee, Mercado Livre, TikTok Shop e Nuvemshop têm integração disponível hoje, com sincronização de estoque e centralização de pedidos."
 ---
 
 Vender em mais de um canal multiplica o risco de erro: o mesmo produto anunciado na loja física, no catálogo online e em um ou mais marketplaces, cada canal com seu próprio controle de estoque — até alguém vender o mesmo item duas vezes.
@@ -24,7 +24,7 @@ Na Lojiva, o produto é cadastrado uma única vez. A partir daí, ele pode ser v
 
 ## Pedidos centralizados
 
-Vendas feitas em canais como [Shopee](/integracoes/shopee) e [Nuvemshop](/integracoes/nuvemshop) aparecem junto com as vendas da loja física e do catálogo online na mesma tela de vendas, com filtro por canal — sem precisar abrir o painel de cada canal separadamente para saber o que foi vendido.
+Vendas feitas em canais como [Shopee](/integracoes/shopee), [Mercado Livre](/integracoes/mercado-livre), [TikTok Shop](/integracoes/tiktok-shop) e [Nuvemshop](/integracoes/nuvemshop) aparecem junto com as vendas da loja física e do catálogo online na mesma tela de vendas, com filtro por canal — sem precisar abrir o painel de cada canal separadamente para saber o que foi vendido.
 
 ## Mapeamento entre produto e anúncio
 
@@ -36,4 +36,4 @@ Para o envio dos pedidos, a Lojiva integra com [Correios](/integracoes/correios)
 
 ## Fiscal unificado
 
-Independentemente do canal de origem, a emissão de [NF-e ou NFC-e](/recursos/fiscal-nfe-nfce) segue a mesma configuração fiscal da empresa.
+Independentemente do canal de origem, a emissão de [NF-e ou NFC-e](/recursos/fiscal-nfe-nfce) segue a mesma configuração fiscal da empresa. Em pedidos da [Shopee](/integracoes/shopee), do [Mercado Livre](/integracoes/mercado-livre) e da [TikTok Shop](/integracoes/tiktok-shop), a NF-e autorizada também serve para liberar o envio no canal, conforme o modo de envio do pedido.

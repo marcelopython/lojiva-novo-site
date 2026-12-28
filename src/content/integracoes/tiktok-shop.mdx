@@ -1,0 +1,56 @@
+---
+title: "TikTok Shop"
+description: "Integração da Lojiva com a TikTok Shop: pedidos importados, estoque sincronizado, gestão de anúncios, NF-e, envio e taxas no financeiro."
+updatedAt: 2026-12-27
+categoria: "marketplace"
+parceiro: "TikTok Shop"
+relatedFeatures: ["controle-de-estoque", "anuncios-shopee-nuvemshop", "fiscal-nfe-nfce", "financeiro", "lojiva-connect"]
+relatedSegments: ["varejo-multicanal", "loja-de-roupas-e-moda"]
+relatedGuides: []
+relatedGlossary: ["sku"]
+faq:
+  - question: "A integração com a TikTok Shop sincroniza o estoque automaticamente?"
+    answer: "Sim, nos anúncios relacionados a produtos da Lojiva. Vendas na TikTok Shop baixam o mesmo estoque usado no PDV e nos outros canais, cancelamentos estornam a baixa e o saldo atualizado é enviado ao anúncio."
+  - question: "Os pedidos da TikTok Shop entram sozinhos na Lojiva?"
+    answer: "Sim. Os pedidos chegam por aviso da TikTok Shop, e uma conferência periódica recupera os que não tenham sido avisados. Eles aparecem em Vendas, com filtro por canal."
+  - question: "Como funciona o envio dos pedidos da TikTok Shop?"
+    answer: "Depois da NF-e autorizada, a Lojiva envia a nota e libera o pedido. No envio da plataforma, a etiqueta fica disponível na venda. No envio próprio, você informa o código de rastreio e a transportadora."
+  - question: "É possível gerenciar anúncios da TikTok Shop dentro da Lojiva?"
+    answer: "Sim. Você importa os anúncios, relaciona cada um a produtos e variações, edita o SKU, atualiza os dados, sincroniza o estoque e pode desativar o anúncio."
+  - question: "Em qual plano a integração com a TikTok Shop está disponível?"
+    answer: "A integração com a TikTok Shop está disponível a partir do plano Escala. A emissão de NF-e está inclusa no plano Elite ou em um plano fiscal contratado à parte."
+---
+
+A integração com a TikTok Shop conecta a sua loja à Lojiva por autorização OAuth. Os pedidos entram na mesma tela das vendas da loja física, o estoque é um só e a nota fiscal, o envio e as taxas ficam ligados à venda.
+
+## O que a integração faz
+
+- **Importa os pedidos** automaticamente e os reúne com as vendas dos outros canais;
+- **Baixa o estoque** na venda e **estorna** no cancelamento;
+- **Envia o saldo atualizado** aos anúncios relacionados quando o estoque muda na Lojiva;
+- **Envia a NF-e** à TikTok Shop e libera o pedido depois da autorização da nota;
+- **Lança no [financeiro](/recursos/financeiro)** as taxas e o frete cobrados, quando a TikTok Shop fecha o extrato do pedido;
+- **Gerencia os anúncios** importados e seus vínculos com os produtos da Lojiva.
+
+## Nota fiscal e envio
+
+A Lojiva identifica o modo de envio de cada pedido e mostra o andamento no detalhe da venda. A [NF-e](/recursos/fiscal-nfe-nfce) autorizada é enviada à TikTok Shop antes da liberação.
+
+- **Envio da plataforma:** o pedido é liberado e a etiqueta pode ser baixada na venda;
+- **Envio próprio:** você informa o código de rastreio e escolhe a transportadora para liberar o pedido. Nesse modo, a TikTok Shop não fornece a etiqueta.
+
+## Anúncios relacionados aos seus produtos
+
+Importe os anúncios que já estão publicados e relacione cada um a um produto ou variação, manualmente ou pelo SKU. No painel, você também edita o SKU, atualiza os dados do anúncio, sincroniza o estoque, desfaz vínculos e limpa os anúncios já removidos na TikTok Shop. A remoção desativa o **anúncio inteiro**; não é possível remover só uma variação. Veja mais em [anúncios de marketplaces](/recursos/anuncios-shopee-nuvemshop).
+
+## Vendas, notas e lojas parceiras
+
+As telas de Vendas e Notas Fiscais têm filtro por TikTok Shop quando há uma loja conectada. Para quem usa o [Lojiva Connect](/recursos/lojiva-connect), o saldo compartilhado pela fornecedora também é enviado aos anúncios relacionados.
+
+## Como conectar
+
+A conexão é feita na tela de integrações da Lojiva. Informe os dados do aplicativo no Partner Center da TikTok Shop (App Key, App Secret e Service ID) e autorize o acesso à loja. Depois, importe os anúncios e relacione-os aos produtos, sem precisar recriá-los. Pedidos anteriores à conexão podem ser importados sem baixar o estoque.
+
+## Para quem vende em mais de um canal
+
+Se você vende ao mesmo tempo na loja física, no catálogo online e na TikTok Shop, veja como a Lojiva organiza isso em [varejo multicanal](/segmentos/varejo-multicanal).

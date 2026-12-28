@@ -1,27 +1,39 @@
 ---
-title: "Anúncios da Shopee e Nuvemshop na Lojiva"
-description: "Importe e gerencie anúncios de lojas Shopee e Nuvemshop conectadas e confira vínculos com produtos da Lojiva."
-updatedAt: 2026-11-08
+title: "Anúncios de marketplaces: Shopee, Mercado Livre, TikTok Shop e Nuvemshop"
+description: "Importe e gerencie anúncios de lojas Shopee, Mercado Livre, TikTok Shop e Nuvemshop conectadas e confira vínculos com produtos da Lojiva."
+updatedAt: 2026-12-27
 relatedFeatures: ["controle-de-estoque", "catalogo-online"]
 relatedSegments: ["varejo-multicanal"]
 relatedGuides: []
 relatedGlossary: ["sku"]
 faq:
   - question: "Quais canais aparecem em Anúncios de Marketplaces?"
-    answer: "A tela ativa apresenta cartões para Shopee e Nuvemshop, conforme as lojas conectadas."
+    answer: "A tela ativa apresenta cartões para Shopee, Mercado Livre, TikTok Shop e Nuvemshop, conforme as lojas conectadas."
   - question: "Posso ver anúncios sem conectar uma loja?"
     answer: "O gerenciamento de anúncios do canal exige uma loja conectada; sem conexão, a tela oferece o caminho para conectar a loja."
   - question: "A Lojiva ajuda a relacionar anúncios a produtos?"
     answer: "Sim. A tela indica anúncios já relacionados a produtos e os que ainda precisam de vínculo."
+  - question: "O que posso fazer com os anúncios do Mercado Livre e da TikTok Shop?"
+    answer: "Importar, relacionar a produtos e variações, editar o SKU, atualizar os dados, sincronizar o estoque, desfazer vínculos, remover o anúncio inteiro e limpar os que já foram removidos no canal."
 ---
 
 ## O que é o gerenciamento de anúncios
 
-É a área para importar e acompanhar anúncios das lojas conectadas em [Shopee](/integracoes/shopee) e [Nuvemshop](/integracoes/nuvemshop), incluindo o vínculo com produtos cadastrados na Lojiva.
+É a área para importar e acompanhar anúncios das lojas conectadas em [Shopee](/integracoes/shopee), [Mercado Livre](/integracoes/mercado-livre), [TikTok Shop](/integracoes/tiktok-shop) e [Nuvemshop](/integracoes/nuvemshop), incluindo o vínculo com produtos cadastrados na Lojiva.
 
 ## Como funciona na Lojiva
 
 Em **Canais → Anúncios**, os cartões mostram os canais e a quantidade de lojas conectadas. Abra o gerenciamento de uma loja para consultar ou importar seus anúncios e identificar os que já estão relacionados a produtos locais. Se o canal ainda não estiver conectado, use o fluxo de conexão correspondente. O [relatório de vendas por marketplaces](/recursos/relatorios-e-dre) também depende de acesso ao recurso.
+
+## Mercado Livre e TikTok Shop
+
+Nos dois canais, o painel permite:
+
+- **Relacionar** anúncios a produtos e variações, um a um, em lote ou pelo SKU, e desfazer o vínculo;
+- **Editar o SKU** e atualizar os dados do anúncio a partir do canal;
+- **Sincronizar o estoque** do produto manualmente, além do envio automático quando o saldo muda;
+- **Remover o anúncio inteiro**: no Mercado Livre, ele é encerrado e excluído; na TikTok Shop, é desativado;
+- **Limpar anúncios removidos**, para tirar da lista os que já não existem no canal.
 
 ## Para quem é
 
@@ -29,4 +41,4 @@ Lojas que vendem nos canais conectados e querem acompanhar anúncios junto ao ca
 
 ## Limitações
 
-O acesso requer a permissão `marketplace.create` e uma loja conectada para gerenciar seus anúncios. O vínculo dos anúncios com os produtos locais precisa ser conferido pela equipe.
+O acesso requer a permissão `marketplace.create` e uma loja conectada para gerenciar seus anúncios. O vínculo dos anúncios com os produtos locais precisa ser conferido pela equipe. No Mercado Livre e na TikTok Shop, não é possível remover só uma variação do anúncio, e uma variação sem grade relacionada não recebe atualização de estoque.

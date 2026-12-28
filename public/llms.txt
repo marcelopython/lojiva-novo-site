@@ -24,7 +24,7 @@ Diferencial central: controle de estoque por grade, em que cada combinação de 
 - [Usuários e permissões](https://www.lojiva.com.br/recursos/usuarios-e-permissoes): usuários, grupos de permissão e ação para transferir clientes entre usuários.
 - [Dashboard e Visão Executiva](https://www.lojiva.com.br/recursos/dashboard-e-visao-executiva): vendas, valores a receber, lucro do mês e alertas de estoque, conforme o acesso.
 - [Extrato e saques](https://www.lojiva.com.br/recursos/extrato-e-saques): histórico do recebedor, dinheiro liberado/bloqueado, solicitações de saque restritas a administradores e acompanhamento de disputas com permissão.
-- [Anúncios Shopee e Nuvemshop](https://www.lojiva.com.br/recursos/anuncios-shopee-nuvemshop): gerenciamento de anúncios e vínculos a produtos nas lojas conectadas, com permissão de marketplace.
+- [Anúncios de marketplaces (Shopee, Mercado Livre, TikTok Shop e Nuvemshop)](https://www.lojiva.com.br/recursos/anuncios-shopee-nuvemshop): gerenciamento de anúncios e vínculos a produtos nas lojas conectadas, com permissão de marketplace.
 - [Lojiva Connect](https://www.lojiva.com.br/recursos/lojiva-connect): conexões entre contas, produtos compartilhados, estoque sincronizado nos produtos copiados e solicitações de abastecimento com aprovação manual ou automática, com acesso específico.
 - [Guia do Sistema](https://www.lojiva.com.br/recursos/guia-do-sistema): trilhas e passos com progresso, filtrados pelas permissões do usuário.
 - [Financeiro](https://www.lojiva.com.br/recursos/financeiro): contas a pagar e a receber, fluxo de caixa, DRE e importação de extrato (CSV do Nubank ou OFX).
@@ -52,6 +52,8 @@ Diferencial central: controle de estoque por grade, em que cada combinação de 
 
 - [Smart TEF (maquininha integrada)](https://www.lojiva.com.br/integracoes/smart-tef)
 - [Shopee](https://www.lojiva.com.br/integracoes/shopee)
+- [Mercado Livre](https://www.lojiva.com.br/integracoes/mercado-livre): importação de pedidos, estoque sincronizado, gestão de anúncios, envio da NF-e, etiqueta ME2 e taxas no financeiro; a partir do plano Escala.
+- [TikTok Shop](https://www.lojiva.com.br/integracoes/tiktok-shop): importação de pedidos, estoque sincronizado, gestão de anúncios, envio da NF-e, etiqueta no envio da plataforma ou rastreio no envio próprio, e taxas no financeiro; a partir do plano Escala.
 - [Nuvemshop](https://www.lojiva.com.br/integracoes/nuvemshop)
 - [Correios](https://www.lojiva.com.br/integracoes/correios)
 - [SuperFrete](https://www.lojiva.com.br/integracoes/superfrete)

@@ -45,7 +45,7 @@ export const PRODUTO_MENU: NavGroup = {
     { label: 'Calculadora de precificação', href: '/recursos/calculadora-de-precificacao', description: 'Simule preço e margem antes da venda', section: 'Vendas' },
     { label: 'Metas de vendedores', href: '/recursos/metas-de-vendedores', description: 'Objetivos e acompanhamento da equipe', section: 'Gestão' },
     { label: 'Catálogo online', href: '/recursos/catalogo-online', description: 'Vitrine digital integrada ao estoque', section: 'Vendas' },
-    { label: 'Anúncios Shopee e Nuvemshop', href: '/recursos/anuncios-shopee-nuvemshop', description: 'Importação e vínculos de anúncios', section: 'Vendas' },
+    { label: 'Anúncios de marketplaces', href: '/recursos/anuncios-shopee-nuvemshop', description: 'Shopee, Mercado Livre, TikTok Shop e Nuvemshop', section: 'Vendas' },
     { label: 'Lojiva Connect', href: '/recursos/lojiva-connect', description: 'Catálogo compartilhado entre lojas', section: 'Gestão' },
     { label: 'Agenda', href: '/recursos/agenda', description: 'Compromissos e atendimentos', section: 'Gestão' },
     { label: 'Guia do Sistema', href: '/recursos/guia-do-sistema', description: 'Trilhas para aprender o ERP', section: 'Gestão' },
@@ -71,6 +71,8 @@ export const INTEGRACOES_MENU: NavGroup = {
   links: [
     { label: 'Smart TEF (maquininha)', href: '/integracoes/smart-tef' },
     { label: 'Shopee', href: '/integracoes/shopee' },
+    { label: 'Mercado Livre', href: '/integracoes/mercado-livre' },
+    { label: 'TikTok Shop', href: '/integracoes/tiktok-shop' },
     { label: 'Nuvemshop', href: '/integracoes/nuvemshop' },
     { label: 'Correios', href: '/integracoes/correios' },
     { label: 'SuperFrete', href: '/integracoes/superfrete' },
