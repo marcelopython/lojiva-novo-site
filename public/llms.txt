@@ -1,10 +1,10 @@
 # Lojiva
 
-> A Lojiva é um sistema de gestão (ERP) para lojas físicas e online, atacado e varejo multicanal, com forte especialização em operações de moda e vestuário. Reúne PDV, controle de estoque por grade de cor e tamanho, financeiro, emissão fiscal (NF-e/NFC-e), TEF e vendas por representantes em uma única plataforma. Site: https://www.lojiva.com.br
+> A Lojiva é um sistema de gestão e automação comercial para o comércio: varejo, atacado e vendas online. Reúne PDV, estoque, financeiro, emissão fiscal e logística. Moda e vestuário são um dos segmentos atendidos. Site: https://www.lojiva.com.br
 
-A Lojiva é indicada para lojas de roupas e moda, atacado com representação comercial e varejo que vende em vários canais (loja física, catálogo online e marketplaces) a partir do mesmo estoque. É um produto da Evolvere Software.
+A Lojiva atende lojas físicas e online, atacado com representação comercial e varejo multicanal. É desenvolvida pela Lojiva Software LTDA, de Jaraguá (GO), antes conhecida como Evolvere Software.
 
-Diferencial central: controle de estoque por grade, em que cada combinação de cor e tamanho é um SKU próprio, com código de barras, preço e saldo individuais — algo essencial para confecção, moda e calçados.
+Entre os recursos para moda e calçados está o controle de estoque por grade, em que cada combinação de cor e tamanho tem SKU, código de barras e saldo próprios.
 
 ## Recursos (funcionalidades do produto)
 
@@ -48,6 +48,11 @@ Diferencial central: controle de estoque por grade, em que cada combinação de 
 - [Atacado e representantes](https://www.lojiva.com.br/segmentos/atacado-e-representantes)
 - [Varejo multicanal](https://www.lojiva.com.br/segmentos/varejo-multicanal)
 
+## Soluções e fluxos
+
+- [Sistema de gestão para lojas em Goiás](https://www.lojiva.com.br/goias): vendas, pagamentos integrados e emissão fiscal, com fontes oficiais sobre a regra estadual.
+- [Automação comercial](https://www.lojiva.com.br/automacao-comercial): 12 etapas do cadastro do cliente ao rastreamento, com ações da equipe e automações condicionadas à configuração.
+
 ## Integrações
 
 - [Smart TEF (maquininha integrada)](https://www.lojiva.com.br/integracoes/smart-tef)
@@ -61,6 +66,10 @@ Diferencial central: controle de estoque por grade, em que cada combinação de 
 - [FreteQ](https://www.lojiva.com.br/integracoes/freteq)
 
 ## Guias (conteúdo educacional)
+
+- [Integração entre pagamento e nota fiscal em Goiás](https://www.lojiva.com.br/guias/integracao-pagamento-nota-fiscal-goias)
+- [ECONF: quando o pagamento vem depois da nota](https://www.lojiva.com.br/guias/econf-pagamento-posterior-nota)
+- [Como reduzir o trabalho manual na loja](https://www.lojiva.com.br/guias/como-reduzir-trabalho-manual-na-loja)
 
 - [Como controlar o estoque de uma loja de roupas](https://www.lojiva.com.br/guias/como-controlar-estoque-de-loja-de-roupas)
 - [Estoque por cor e tamanho](https://www.lojiva.com.br/guias/estoque-por-cor-e-tamanho)

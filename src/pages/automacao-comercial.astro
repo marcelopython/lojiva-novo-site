@@ -1,0 +1,151 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Card from '@/components/ui/Card.astro';
+import RelatedLinks from '@/components/ui/RelatedLinks.astro';
+import HeroColagem from '@/components/para-lojas/HeroColagem.astro';
+import MiniTela from '@/components/para-lojas/MiniTela.astro';
+import TestimonialCard from '@/components/ui/TestimonialCard.astro';
+import { TESTIMONIALS } from '@/data/testimonials';
+import { breadcrumbSchema, jsonLdGraph, webPageSchema } from '@/lib/schema';
+
+const updatedAt = '2026-12-29';
+const breadcrumbs = [{ name: 'Início', url: '/' }, { name: 'Automação comercial', url: '/automacao-comercial' }];
+const jsonLd = jsonLdGraph(
+  webPageSchema({ name: 'Automação comercial para lojas', description: 'Conheça as etapas da venda na Lojiva, do cadastro do cliente ao rastreamento, e veja onde o sistema reduz tarefas manuais.', url: '/automacao-comercial' }),
+  breadcrumbSchema(breadcrumbs),
+);
+const jeanstyle = TESTIMONIALS.find((item) => item.author === 'Jeanstyle');
+
+const etapas = [
+  { nome: 'Link de cadastro', faz: 'A equipe copia o link público de cadastro da loja e o envia ao cliente.', evita: 'Evita pedir os mesmos dados por mensagem e digitá-los depois.', href: '/recursos/clientes' },
+  { nome: 'Cadastro pelo cliente', faz: 'O cliente preenche seus dados no formulário público; a equipe pode consultar o cadastro.', evita: 'Reduz transcrição de dados recebidos em conversa.', href: '/recursos/clientes' },
+  { nome: 'Orçamento', faz: 'A equipe registra os itens e condições como orçamento.', evita: 'Mantém a proposta no sistema, sem planilha paralela.', href: '/recursos/pdv' },
+  { nome: 'Cotação de frete', faz: 'A equipe consulta as opções de frete para o pedido e escolhe a adequada.', evita: 'Reduz consultas soltas em sites de transportadoras.', href: '/recursos/logistica-de-pedidos' },
+  { nome: 'Link de pagamento', faz: 'A equipe gera um link de cobrança com os meios disponíveis para aquela operação.', evita: 'Dispensa montar instruções de pagamento manualmente.', href: '/recursos/link-de-pagamento' },
+  { nome: 'Pagamento', faz: 'O cliente paga no link; o status da cobrança é acompanhado no sistema.', evita: 'Reduz conferência isolada de comprovantes.', href: '/recursos/link-de-pagamento' },
+  { nome: 'Orçamento vira pedido', faz: 'Quando o cliente paga o link do orçamento, o sistema converte o mesmo registro em pedido confirmado automaticamente.', evita: 'Dispensa confirmar a conversão e recadastrar itens e cliente nesse fluxo.', href: '/recursos/pdv' },
+  { nome: 'Nota fiscal', faz: 'A emissão pode seguir automaticamente após a venda confirmada, se a configuração fiscal permitir.', evita: 'Reduz repetição dos dados da venda no emissor.', href: '/recursos/fiscal-nfe-nfce' },
+  { nome: 'Embalar', faz: 'A equipe acompanha a fila de embalagem e confere o pedido.', evita: 'Reduz listas de separação fora do sistema.', href: '/recursos/logistica-de-pedidos' },
+  { nome: 'Etiqueta', faz: 'A equipe gera a etiqueta no fluxo da transportadora integrada, quando disponível.', evita: 'Reduz recadastro dos dados de envio.', href: '/recursos/logistica-de-pedidos' },
+  { nome: 'Despacho', faz: 'A equipe avança o envio nas etapas de expedição e coleta.', evita: 'Centraliza o andamento dos envios.', href: '/recursos/logistica-de-pedidos' },
+  { nome: 'Rastreamento', faz: 'Os eventos de rastreio dos fretes compatíveis podem ser consultados na operação.', evita: 'Reduz buscas separadas por código de envio.', href: '/recursos/rastreamento-inteligente' },
+];
+const comparativoFluxo = [
+  { etapa: '01 · Link de cadastro', soltas: 'Equipe pede dados por mensagem.', lojiva: 'Equipe compartilha o link público de cadastro.' },
+  { etapa: '02 · Cadastro', soltas: 'Operador copia dados recebidos para uma planilha.', lojiva: 'Cliente informa seus dados uma vez no formulário.' },
+  { etapa: '03 · Orçamento', soltas: 'Itens são digitados numa proposta separada.', lojiva: 'Equipe registra os itens uma vez no orçamento.' },
+  { etapa: '04 · Frete', soltas: 'Dados da venda precisam ser levados à cotação externa.', lojiva: 'Equipe consulta as opções de frete no fluxo da venda.' },
+  { etapa: '05 · Link de pagamento', soltas: 'Itens, cliente e valor são copiados para uma cobrança separada.', lojiva: 'O link do orçamento aproveita cliente, itens e frete registrados.' },
+  { etapa: '06 · Pagamento', soltas: 'Comprovante é conferido fora da proposta.', lojiva: 'O status do link fica ligado à cobrança.' },
+  { etapa: '07 · Pedido', soltas: 'Cliente e itens são recriados num novo pedido.', lojiva: 'O orçamento pago pelo link vira o mesmo pedido, já confirmado.' },
+  { etapa: '08 · Nota fiscal', soltas: 'Dados da venda são digitados de novo no emissor.', lojiva: 'A emissão automática pode usar o pedido confirmado e seus pagamentos.' },
+  { etapa: '09 · Embalar', soltas: 'Equipe prepara uma lista de separação à parte.', lojiva: 'O pedido aparece na etapa de embalagem.' },
+  { etapa: '10 · Etiqueta', soltas: 'Dados de envio são levados ao serviço de etiqueta.', lojiva: 'Equipe gera a etiqueta no fluxo da transportadora integrada.' },
+  { etapa: '11 · Despacho', soltas: 'Andamento é anotado em controle separado.', lojiva: 'Equipe acompanha expedição e coleta na operação.' },
+  { etapa: '12 · Rastreamento', soltas: 'Código é pesquisado em outro painel.', lojiva: 'Eventos de fretes compatíveis ficam na operação.' },
+];
+---
+
+<BaseLayout
+  title="Automação comercial para lojas | Da proposta ao rastreamento"
+  description="Veja o fluxo comercial da Lojiva em 12 etapas, do cadastro do cliente ao rastreamento, com menos trabalho manual entre vendas, financeiro, fiscal e logística."
+  jsonLd={jsonLd}
+  modifiedTime={`${updatedAt}T00:00:00.000Z`}
+>
+  <Breadcrumbs items={breadcrumbs} />
+  <section class="container-page grid items-center gap-10 pb-16 pt-6 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+    <div>
+      <span class="inline-flex rounded-full bg-accent px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent-foreground">Automação comercial</span>
+      <h1 class="mt-5 font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl">Da proposta ao envio, com menos tarefas repetidas</h1>
+      <p class="mt-5 text-lg leading-relaxed text-muted-foreground">Menos redigitação entre cadastro, orçamento, cobrança, fiscal e envio: ao pagar o link, o orçamento vira pedido confirmado automaticamente e a venda segue para as próximas etapas.</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="/cadastro" class="rounded-full bg-primary px-6 py-3 font-semibold text-white hover:bg-primary-deep">Começar teste grátis</a>
+        <a href="#etapas" class="rounded-full border border-border px-6 py-3 font-semibold text-foreground hover:border-primary">Ver as 12 etapas</a>
+      </div>
+      <p class="mt-5 text-xs text-muted-foreground">Atualizado em 29 de dezembro de 2026 · Recursos e automações dependem do plano, da integração e das configurações da empresa.</p>
+    </div>
+    <HeroColagem />
+  </section>
+
+  <section class="border-y border-border bg-accent/45 py-12" aria-labelledby="resposta-automacao">
+    <div class="container-page grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-primary">Resposta direta</p>
+        <h2 id="resposta-automacao" class="mt-2 font-display text-2xl font-bold text-foreground">O que a Lojiva automatiza na venda?</h2>
+        <p class="mt-4 leading-relaxed text-foreground/85">A Lojiva liga cadastro do cliente, orçamento, cobrança, pedido, fiscal e envio em um fluxo: o orçamento pago pelo link vira pedido confirmado automaticamente e a nota pode ser emitida automaticamente conforme a configuração fiscal.</p>
+      </div>
+      {jeanstyle && <TestimonialCard {...jeanstyle} />}
+    </div>
+  </section>
+
+  <section id="etapas" class="bg-surface-dark py-16 text-white">
+    <div class="container-page">
+      <p class="text-xs font-semibold uppercase tracking-wider text-white/60">Fluxo de trabalho</p>
+      <h2 class="mt-3 font-display text-3xl font-bold">12 etapas conectadas pela mesma venda</h2>
+      <p class="mt-3 max-w-3xl text-white/70">O roteiro abaixo mostra uma operação possível. O orçamento pago pelo link vira pedido confirmado automaticamente; cotação, embalagem e despacho ainda exigem ações da equipe.</p>
+      <ol class="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {etapas.map((etapa, index) => (
+          <li class="rounded-2xl border border-white/10 bg-white/10 p-6">
+            <div class="flex items-center gap-3"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white font-display text-sm font-bold text-primary">{String(index + 1).padStart(2, '0')}</span><h3 class="font-display text-lg font-bold">{etapa.nome}</h3></div>
+            <p class="mt-4 text-sm leading-relaxed text-white/85"><strong class="text-white">O sistema:</strong> {etapa.faz}</p>
+            <p class="mt-2 text-sm leading-relaxed text-white/65"><strong class="text-white/85">Menos trabalho:</strong> {etapa.evita}</p>
+            <a href={etapa.href} class="mt-4 inline-block text-sm font-semibold text-white underline underline-offset-4">Ver recurso →</a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="container-page py-16" aria-labelledby="comparativo-automacao">
+    <SectionHeading title="Planilha + ferramentas soltas x Lojiva" description="Compare a circulação dos dados nas 12 etapas da venda." />
+    <p class="mt-5 text-sm text-muted-foreground">O primeiro cenário representa ferramentas que não compartilham os dados da operação. Cada integração e etapa usada na Lojiva depende da configuração da loja.</p>
+    <p class="mt-4 text-xs font-semibold text-primary md:hidden">Deslize a tabela para ver a coluna Lojiva →</p>
+    <div class="mt-8 overflow-x-auto rounded-2xl border border-border bg-card shadow-soft">
+      <table class="w-full min-w-[760px] border-collapse text-left text-sm">
+        <thead class="bg-accent text-foreground"><tr><th scope="col" class="p-4 font-semibold">Etapa</th><th scope="col" class="p-4 font-semibold">Planilha + ferramentas soltas</th><th scope="col" class="p-4 font-semibold">Lojiva</th></tr></thead>
+        <tbody>{comparativoFluxo.map((item) => <tr class="border-t border-border align-top"><th scope="row" class="p-4 font-semibold text-foreground">{item.etapa}</th><td class="p-4 text-muted-foreground">{item.soltas}</td><td class="p-4 text-foreground/85">{item.lojiva}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="mt-5 rounded-2xl bg-accent p-5 font-semibold text-foreground">Nas {comparativoFluxo.length} etapas da tabela, há 2 entradas de base: o cliente informa seu cadastro uma vez e a equipe lança os itens do orçamento uma vez. O link de cobrança e o pedido reaproveitam esses registros.</p>
+  </section>
+
+  <section class="container-page py-16">
+    <SectionHeading eyebrow="Eficiência operacional" title="Cada área vê a mesma operação" description="Cadastros, vendas e envios ficam acessíveis a quem precisa continuar o trabalho." />
+    <div class="mt-10 grid items-center gap-10 lg:grid-cols-2">
+      <div class="grid h-[280px] gap-4 sm:grid-cols-2">
+        <div class="rounded-3xl bg-accent p-5"><MiniTela tipo="split" /></div>
+        <div class="rounded-3xl bg-white p-5"><MiniTela tipo="estoque" /></div>
+      </div>
+      <div class="grid gap-4">
+        <Card><h3 class="font-display text-xl font-bold">Menos retrabalho</h3><p class="mt-2 text-sm text-muted-foreground">Quando o orçamento é convertido, os itens já registrados seguem para o pedido. O link de cobrança e o envio ficam associados às suas etapas, sem depender de uma planilha para lembrar o próximo passo.</p></Card>
+        <Card><h3 class="font-display text-xl font-bold">Equipe enxuta</h3><p class="mt-2 text-sm text-muted-foreground">Uma equipe pequena pode acompanhar orçamento, cobrança e expedição nos módulos do sistema. Embalar, escolher frete e despachar continuam sendo ações da equipe.</p></Card>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-accent/45 py-16">
+    <div class="container-page grid items-center gap-10 lg:grid-cols-2">
+      <div>
+        <SectionHeading align="left" title="Veja a venda avançar" description="O PDV, o link de pagamento e a configuração fiscal têm papéis diferentes no mesmo processo." />
+        <p class="mt-5 text-sm leading-relaxed text-muted-foreground">O link permite a cobrança a distância. A nota só deve ser emitida conforme as regras e a configuração fiscal da empresa. Para o fluxo regional de meios de pagamento e nota, veja a <a href="/goias" class="font-semibold text-primary underline">página de Goiás</a>.</p>
+        <a href="/guias/como-reduzir-trabalho-manual-na-loja" class="mt-5 inline-block font-semibold text-primary underline underline-offset-4">Ler o guia de redução de trabalho manual →</a>
+      </div>
+      <div class="grid h-[270px] gap-4 sm:grid-cols-2"><div class="rounded-3xl bg-white p-5"><MiniTela tipo="link" /></div><div class="rounded-3xl bg-white p-5"><MiniTela tipo="nota" /></div></div>
+    </div>
+  </section>
+
+  <section class="container-page max-w-4xl py-16">
+    <h2 class="font-display text-2xl font-bold">Comece pelo processo que mais toma tempo</h2>
+    <p class="mt-3 text-muted-foreground">Teste com um orçamento, uma cobrança e um envio reais da sua operação. Confira quais integrações e configurações seu plano exige antes de mudar sua rotina.</p>
+    <a href="/cadastro" class="mt-6 inline-block rounded-full bg-primary px-6 py-3 font-semibold text-white hover:bg-primary-deep">Testar a Lojiva</a>
+    <RelatedLinks groups={[{ title: 'Próximos passos', items: [
+      { title: 'Como reduzir o trabalho manual na loja', href: '/guias/como-reduzir-trabalho-manual-na-loja' },
+      { title: 'Clientes e cadastro público', href: '/recursos/clientes' },
+      { title: 'Link de pagamento', href: '/recursos/link-de-pagamento' },
+      { title: 'Logística de pedidos', href: '/recursos/logistica-de-pedidos' },
+      { title: 'Rastreamento inteligente', href: '/recursos/rastreamento-inteligente' },
+    ] }]} />
+  </section>
+</BaseLayout>

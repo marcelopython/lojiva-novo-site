@@ -58,6 +58,8 @@ export const SOLUCOES_MENU: NavGroup = {
   label: 'Soluções',
   href: '/segmentos',
   links: [
+    { label: 'Goiás: pagamentos e fiscal', href: '/goias' },
+    { label: 'Automação comercial', href: '/automacao-comercial' },
     { label: 'Loja de roupas e moda', href: '/segmentos/loja-de-roupas-e-moda' },
     { label: 'Atacado e representantes', href: '/segmentos/atacado-e-representantes' },
     { label: 'Varejo multicanal', href: '/segmentos/varejo-multicanal' },
@@ -126,7 +128,7 @@ export const FOOTER_COLUMNS = [
     links: PRODUTO_MENU.links.filter((l) => FOOTER_PRODUTO.includes(l.href)),
   },
   {
-    title: 'Segmentos',
+    title: 'Soluções',
     links: SOLUCOES_MENU.links.filter((l) => l.href !== '/segmentos'),
   },
   {

@@ -18,8 +18,8 @@ export function organizationSchema() {
       url: `${SITE_URL}/logo-lojiva.svg`,
     },
     description:
-      'A Lojiva é um sistema de gestão (ERP) para lojas físicas e online, atacado e varejo multicanal, com especialização em moda e vestuário. Reúne PDV, estoque por grade de cor e tamanho, financeiro, emissão fiscal (NF-e/NFC-e), TEF e representantes.',
-    slogan: 'Sistema de gestão para lojas de roupas, atacado e varejo',
+      'A Lojiva é um sistema de gestão e automação comercial para o comércio: varejo, atacado e vendas online. Reúne PDV, estoque, financeiro, emissão fiscal e logística; moda e vestuário são um dos segmentos atendidos.',
+    slogan: 'Sistema de gestão e automação comercial para o comércio',
     foundingDate: FOUNDING_DATE,
     taxID: CNPJ,
     vatID: CNPJ,
@@ -41,8 +41,9 @@ export function organizationSchema() {
       name: 'Brasil',
     },
     knowsAbout: [
-      'ERP para varejo',
-      'Sistema para loja de roupas',
+      'Sistema de gestão para o comércio',
+      'Automação comercial para varejo, atacado e vendas online',
+      'Sistema para loja de roupas e moda',
       'PDV (frente de caixa)',
       'Controle de estoque por grade de cor e tamanho',
       'Emissão de NF-e e NFC-e',
@@ -83,7 +84,7 @@ export function softwareApplicationSchema() {
     '@id': `${SITE_URL}/#software`,
     name: ORG_NAME,
     description:
-      'Sistema de gestão (ERP) para lojas físicas e online, atacado e varejo multicanal, com PDV, controle de estoque por grade de cor e tamanho, financeiro, emissão fiscal (NF-e/NFC-e), TEF e vendas por representantes.',
+      'Sistema de gestão e automação comercial para o comércio: varejo, atacado e vendas online, com PDV, estoque, financeiro, emissão fiscal, pagamentos e logística. Moda e vestuário são um dos segmentos atendidos.',
     applicationCategory: 'BusinessApplication',
     applicationSubCategory: 'Retail Management Software',
     operatingSystem: 'Web',

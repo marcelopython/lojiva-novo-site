@@ -1,0 +1,30 @@
+---
+title: "ECONF: quando o pagamento vem depois da nota"
+description: "Entenda o evento de conciliação financeira e quando verificar o vínculo de um pagamento posterior com NF-e ou NFC-e."
+updatedAt: 2026-12-29
+publishedAt: 2026-12-29
+relatedFeatures: ["fiscal-nfe-nfce", "tef-e-maquininha", "link-de-pagamento"]
+relatedGuides: ["integracao-pagamento-nota-fiscal-goias", "nfe-ou-nfce-quando-usar-cada-uma"]
+relatedGlossary: ["nfe", "nfce", "tef"]
+---
+
+O **ECONF** é o Evento de Conciliação Financeira: ele vincula um pagamento posterior à NF-e ou NFC-e já emitida, sem substituir a nota. Na Lojiva, o fluxo envia o evento para pagamentos elegíveis de Smart TEF ou link de pagamento relacionados a uma nota autorizada.
+
+## Quando olhar para esse evento
+
+Uma venda pode ter a nota emitida antes da quitação. No sistema, o código de pagamento **91** identifica pagamento posterior em situações como fiado e crediário. Quando um pagamento eletrônico posterior corresponde a uma nota específica já autorizada, a [Instrução Normativa nº 1.608/2025-GSE](https://appasp.economia.go.gov.br/Legislacao/arquivos/Secretario/IN/IN_1608_2025.htm) prevê o ECONF para vincular as duas informações. A regra concreta depende da operação; pagamentos não eletrônicos e exceções têm tratamento diferente.
+
+## Como a Lojiva trata a conciliação
+
+A Lojiva envia o ECONF para pagamentos elegíveis de Smart TEF e de link de pagamento quando há **configuração fiscal habilitada**, vínculo com o pedido e **nota autorizada**. O sistema registra o resultado do envio para a equipe conferir status e eventuais falhas.
+
+Veja também a página de [gestão para lojas em Goiás](/goias) e o guia de [integração entre pagamento e nota](/guias/integracao-pagamento-nota-fiscal-goias).
+
+## Fontes oficiais
+
+- [Portal Nacional da NF-e: Nota Técnica 2024.002, ECONF](https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?AspxAutoDetectCookieSupport=1&conteudo=sNOtscnJo6w%3D) — link consultado em 29 de dezembro de 2026.
+- [Secretaria da Economia: Instrução Normativa nº 1.608/2025-GSE](https://appasp.economia.go.gov.br/Legislacao/arquivos/Secretario/IN/IN_1608_2025.htm) — publicada em 4 de setembro de 2025; texto consolidado com alterações indicadas na página.
+- [Secretaria da Economia de Goiás: orientação sobre vinculação e ECONF](https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/05/Orientacoes_Integracao-Meios-de-Pgto-1.pdf) — arquivo de maio de 2026; o documento não informa uma data de publicação explícita.
+- [Secretaria da Economia: cronograma da integração](https://goias.gov.br/economia/nova-etapa-da-integracao-dos-meios-de-pagamento-comeca-em-novembro/) — atualização em 29 de outubro de 2026.
+
+Fontes consultadas em **29 de dezembro de 2026**.

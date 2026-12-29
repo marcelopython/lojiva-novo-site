@@ -1,0 +1,153 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Card from '@/components/ui/Card.astro';
+import FaqSection from '@/components/ui/FaqSection.astro';
+import RelatedLinks from '@/components/ui/RelatedLinks.astro';
+import MiniTela from '@/components/para-lojas/MiniTela.astro';
+import MaquininhasImage from '@/components/ui/MaquininhasImage.astro';
+import { breadcrumbSchema, faqSchema, jsonLdGraph, webPageSchema } from '@/lib/schema';
+
+const updatedAt = '2026-12-29';
+const breadcrumbs = [{ name: 'Início', url: '/' }, { name: 'Goiás', url: '/goias' }];
+const faq = [
+  { question: 'TEF é a única forma de integrar pagamento e nota em Goiás?', answer: 'Não. A orientação da Secretaria da Economia exige uma solução tecnológica que vincule o pagamento eletrônico ao documento fiscal. O Smart TEF é uma forma de integrar o PDV à maquininha; a escolha da solução e o enquadramento devem ser avaliados para cada operação.' },
+  { question: 'O ECONF substitui a emissão da nota?', answer: 'Não. O ECONF registra informações de pagamento relacionadas a uma NF-e ou NFC-e já emitida. Na Lojiva, seu envio depende de configuração fiscal e de documento autorizado.' },
+];
+const jsonLd = jsonLdGraph(
+  webPageSchema({ name: 'Sistema de gestão para lojas em Goiás', description: 'Gestão de vendas, pagamentos e emissão fiscal para o comércio goiano, com fontes oficiais e requisitos de configuração.', url: '/goias' }),
+  breadcrumbSchema(breadcrumbs),
+  faqSchema(faq),
+);
+const fontes = [
+  { title: 'Integração dos meios de pagamento', date: '29 de outubro de 2026', url: 'https://goias.gov.br/economia/nova-etapa-da-integracao-dos-meios-de-pagamento-comeca-em-novembro/', detail: 'Secretaria da Economia: cronograma e vínculo entre Pix, cartão e documento fiscal.' },
+  { title: 'Orientações sobre vinculação e ECONF', date: 'maio de 2026 (mês do arquivo; documento sem data explícita)', url: 'https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/05/Orientacoes_Integracao-Meios-de-Pgto-1.pdf', detail: 'Secretaria da Economia: integração tecnológica, exceções e pagamento posterior.' },
+  { title: 'Preparação para emitir NFC-e', date: '8 de março de 2024', url: 'https://goias.gov.br/economia/nfc-e-nota-fiscal-do-consumidor-eletronica/', detail: 'Secretaria da Economia: DT-e, credenciamento NFC-e, e-CNPJ e CSC.' },
+  { title: 'IN nº 1.608/2025-GSE', date: '4 de setembro de 2025', url: 'https://appasp.economia.go.gov.br/Legislacao/arquivos/Secretario/IN/IN_1608_2025.htm', detail: 'Base legal da vinculação entre pagamento eletrônico e NF-e/NFC-e em Goiás.' },
+];
+const comparativo = [
+  { criterio: 'Valor da cobrança', solta: 'O operador digita o valor no PDV e novamente no terminal.', integrado: 'O PDV envia o valor da cobrança ao terminal pelo Smart TEF.' },
+  { criterio: 'Valor cobrado × valor da venda', solta: 'A segunda digitação pode produzir um valor diferente.', integrado: 'Sem redigitar o valor, a cobrança parte do valor registrado na venda.' },
+  { criterio: 'Pagamento e nota', solta: 'Sem comunicação com o PDV, a transação não chega automaticamente ao emissor.', integrado: 'Pix e cartão ficam registrados na venda e entram nas informações de pagamento da NF-e/NFC-e emitida.' },
+  { criterio: 'Conciliação', solta: 'A conferência depende de consultar o terminal e o sistema separadamente.', integrado: 'Cobrança e recebível ficam associados à operação no financeiro.' },
+  { criterio: 'Pagamento depois da nota', solta: 'O terminal isolado não vincula o recebimento à nota já emitida.', integrado: 'O fluxo de ECONF envia o vínculo à nota autorizada quando habilitado para a operação.' },
+];
+---
+
+<BaseLayout
+  title="Sistema de gestão para lojas em Goiás | Lojiva"
+  description="Conheça a gestão de vendas, pagamentos e emissão fiscal da Lojiva para lojas em Goiás, com orientações oficiais sobre integração e NFC-e."
+  jsonLd={jsonLd}
+  modifiedTime={`${updatedAt}T00:00:00.000Z`}
+>
+  <Breadcrumbs items={breadcrumbs} />
+  <section class="container-page grid items-center gap-10 pb-16 pt-6 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <span class="inline-flex rounded-full bg-accent px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent-foreground">Comércio em Goiás</span>
+      <h1 class="mt-5 font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl">PDV, maquininha e nota fiscal no mesmo fluxo em Goiás</h1>
+      <p class="mt-5 text-lg leading-relaxed text-muted-foreground">Com Smart TEF, a Lojiva manda o valor do PDV à maquininha, registra Pix e cartão na venda para a NF-e/NFC-e e envia ECONF quando o pagamento chega depois da nota.</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="/cadastro" class="rounded-full bg-primary px-6 py-3 font-semibold text-white hover:bg-primary-deep">Começar teste grátis</a>
+        <a href="#regras" class="rounded-full border border-border px-6 py-3 font-semibold text-foreground hover:border-primary">Entender as regras</a>
+      </div>
+      <p class="mt-5 text-xs text-muted-foreground">Atualizado em 29 de dezembro de 2026 · Conteúdo informativo; confirme seu enquadramento com a contabilidade.</p>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="h-[260px] rounded-3xl bg-accent p-5"><MiniTela tipo="tef" /></div>
+      <div class="h-[260px] rounded-3xl bg-surface-dark p-5"><MiniTela tipo="nota" /></div>
+      <div class="rounded-2xl border border-border bg-card p-5 sm:col-span-2">
+        <p class="text-xs font-semibold uppercase tracking-wide text-primary">Fluxo integrado</p>
+        <p class="mt-2 font-display text-lg font-bold text-foreground">PDV → pagamento → documento fiscal</p>
+        <p class="mt-1 text-sm text-muted-foreground">Um valor, uma venda e os dados do pagamento no fluxo fiscal.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-border bg-accent/45 py-10" aria-labelledby="resposta-goias">
+    <div class="container-page max-w-5xl">
+      <p class="text-xs font-semibold uppercase tracking-wider text-primary">Resposta direta</p>
+      <h2 id="resposta-goias" class="mt-2 font-display text-2xl font-bold text-foreground">O que muda para uma loja em Goiás?</h2>
+      <p class="mt-4 leading-relaxed text-foreground/85">Nos casos previstos, a <a href={fontes[3].url} class="font-semibold text-primary underline">Instrução Normativa nº 1.608/2025-GSE</a> exige o vínculo tecnológico entre pagamento eletrônico e documento fiscal da operação. Para microempresas do Simples com faturamento anual de até R$ 360 mil, a <a href={fontes[0].url} class="font-semibold text-primary underline">etapa está prevista para 1º de fevereiro de 2027</a>. Na Lojiva, o Smart TEF leva o valor do PDV à maquininha, Pix e cartão entram nos dados fiscais da venda e o ECONF relaciona pagamentos posteriores à nota autorizada.</p>
+    </div>
+  </section>
+
+  <section id="regras" class="bg-surface-dark py-16 text-white">
+    <div class="container-page">
+      <h2 class="font-display text-3xl font-bold">O que Goiás pede sobre pagamento e nota</h2>
+      <p class="mt-4 max-w-3xl text-white/75">A Secretaria da Economia orienta a vinculação dos pagamentos eletrônicos, como Pix e cartão, ao documento fiscal da operação, mediante integração tecnológica. Quando a nota já foi emitida, as orientações tratam do ECONF para vincular pagamentos posteriores. Há exceções e cronograma por perfil de empresa.</p>
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        <div class="rounded-2xl bg-white/10 p-6"><p class="text-sm font-semibold text-white">Pagamento eletrônico</p><p class="mt-2 text-sm text-white/70">A IN nº 1.608/2025-GSE pede comunicação entre pagamento e emissão, ou vínculo do recebimento à nota anterior quando aplicável.</p></div>
+        <div class="rounded-2xl bg-white/10 p-6"><p class="text-sm font-semibold text-white">Simples Nacional</p><p class="mt-2 text-sm text-white/70">A etapa para microempresas com faturamento anual de até R$ 360 mil está programada para 1º de fevereiro de 2027, segundo atualização oficial de outubro de 2026.</p></div>
+        <div class="rounded-2xl bg-white/10 p-6"><p class="text-sm font-semibold text-white">Não há uma maquininha única</p><p class="mt-2 text-sm text-white/70">Smart TEF é uma possibilidade de integração. A obrigação é sobre o vínculo entre transação e documento, não sobre uma marca de terminal.</p></div>
+      </div>
+      <a class="mt-6 inline-block font-semibold text-white underline underline-offset-4" href="/guias/integracao-pagamento-nota-fiscal-goias">Leia o guia de integração em Goiás →</a>
+    </div>
+  </section>
+
+  <section class="container-page py-16">
+    <SectionHeading eyebrow="Na Lojiva" title="Um caminho para organizar a operação" description="Use as partes do sistema conforme o tipo de venda e o que estiver habilitado na empresa." />
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      <Card><span class="text-sm font-bold text-primary">01 · PDV</span><h3 class="mt-3 font-display text-xl font-bold">Registre a venda</h3><p class="mt-2 text-sm text-muted-foreground">O pedido e a forma de pagamento ficam vinculados à operação no <a class="text-primary underline" href="/recursos/pdv">PDV</a>.</p></Card>
+      <Card><span class="text-sm font-bold text-primary">02 · Recebimento</span><h3 class="mt-3 font-display text-xl font-bold">Pix ou cartão</h3><p class="mt-2 text-sm text-muted-foreground">Com <a class="text-primary underline" href="/integracoes/smart-tef">Smart TEF</a> e terminal compatível, o valor é enviado do PDV à maquininha. Outras formas de integração podem atender à regra.</p></Card>
+      <Card><span class="text-sm font-bold text-primary">03 · Fiscal</span><h3 class="mt-3 font-display text-xl font-bold">Emita ou vincule</h3><p class="mt-2 text-sm text-muted-foreground">A <a class="text-primary underline" href="/recursos/fiscal-nfe-nfce">NF-e/NFC-e</a> pode ser emitida conforme a configuração. Para pagamento posterior de nota autorizada, o fluxo de ECONF pode ser habilitado e deve ter o resultado conferido.</p></Card>
+    </div>
+    <div class="mt-8 rounded-2xl border border-border bg-accent p-6">
+      <h3 class="font-display text-xl font-bold">ECONF quando o pagamento vem depois da nota</h3>
+      <p class="mt-2 text-sm text-muted-foreground">O evento relaciona o recebimento ao documento já emitido. A Lojiva possui tratamento de ECONF para pagamentos elegíveis, condicionado a nota autorizada e à configuração fiscal da empresa. Entenda <a href="/guias/econf-pagamento-posterior-nota" class="font-semibold text-primary underline">quando verificar o ECONF</a>.</p>
+    </div>
+  </section>
+
+  <section class="container-page py-16" aria-labelledby="comparativo-tef">
+    <SectionHeading title="Maquininha solta x Smart TEF integrado ao PDV" description="Veja o que muda quando o terminal conversa com a venda registrada no sistema." />
+    <p class="mt-5 text-sm text-muted-foreground">Aqui, “maquininha solta” significa um terminal usado sem comunicação com o PDV. O Smart TEF é uma forma de integração, não a única prevista pela orientação estadual.</p>
+    <p class="mt-4 text-xs font-semibold text-primary md:hidden">Deslize a tabela para ver a coluna Smart TEF →</p>
+    <div class="mt-8 overflow-x-auto rounded-2xl border border-border bg-card shadow-soft">
+      <table class="w-full min-w-[680px] border-collapse text-left text-sm">
+        <thead class="bg-accent text-foreground"><tr><th scope="col" class="p-4 font-semibold">Critério</th><th scope="col" class="p-4 font-semibold">Maquininha sem integração</th><th scope="col" class="p-4 font-semibold">Smart TEF com Lojiva</th></tr></thead>
+        <tbody>{comparativo.map((item) => <tr class="border-t border-border align-top"><th scope="row" class="p-4 font-semibold text-foreground">{item.criterio}</th><td class="p-4 text-muted-foreground">{item.solta}</td><td class="p-4 text-foreground/85">{item.integrado}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="bg-accent/45 py-16" aria-labelledby="preco-tef-goias">
+    <div class="container-page max-w-5xl">
+      <h2 id="preco-tef-goias" class="font-display text-3xl font-bold text-foreground">Quanto custa integrar a maquininha</h2>
+      <div class="mt-6 rounded-2xl border border-primary/30 bg-card p-6 shadow-soft sm:p-8">
+        <p class="text-sm font-semibold text-primary">Smart TEF · complemento ao plano de gestão</p>
+        <p class="mt-3 font-display text-3xl font-bold text-foreground">R$ 45/mês <span class="font-sans text-base font-normal text-muted-foreground">pela primeira maquininha</span></p>
+        <p class="mt-2 font-semibold text-foreground">+ R$ 20/mês por maquininha adicional</p>
+        <a href="/precos" class="mt-4 inline-block text-sm font-semibold text-primary underline">Ver planos e demais complementos →</a>
+      </div>
+      <MaquininhasImage />
+    </div>
+  </section>
+
+  <section class="container-page py-16">
+      <SectionHeading title="O que preparar antes de usar" description="A emissão, a conciliação e o ECONF dependem da configuração fiscal, da modalidade da venda e da autorização do documento. As telas acima são ilustrações." />
+      <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          ['Credenciamento', 'Para NFC-e em Goiás, a Secretaria lista credenciamento no DT-e e credenciamento para emissão da NFC-e.'],
+          ['e-CNPJ e CSC', 'A página oficial também lista certificado digital e-CNPJ e Código de Segurança do Contribuinte (CSC).'],
+          ['Pagamento', 'Terminal compatível se optar pelo Smart TEF; confirme a integração escolhida para a loja.'],
+          ['Plano e configuração', 'Confira o plano e os adicionais fiscais na página de preços; configure a emissão e teste com a contabilidade.'],
+        ].map(([title, detail]) => <Card><h3 class="font-display text-lg font-bold">{title}</h3><p class="mt-2 text-sm text-muted-foreground">{detail}</p></Card>)}
+      </div>
+      <p class="mt-6 text-center text-sm text-muted-foreground">A Lojiva Software LTDA tem sede em Jaraguá (GO) e atende também lojas de Goiânia, Anápolis e outras cidades do estado.</p>
+  </section>
+
+  <section class="container-page max-w-4xl py-16">
+    <h2 class="font-display text-2xl font-bold">Fontes oficiais</h2>
+    <p class="mt-2 text-sm text-muted-foreground">Consultadas em 29 de dezembro de 2026. A orientação estadual e os requisitos da NFC-e podem mudar; confira a fonte antes de configurar a empresa.</p>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {fontes.map((fonte) => <Card><h3 class="font-semibold">{fonte.title}</h3><p class="mt-2 text-sm text-muted-foreground">{fonte.detail}</p><p class="mt-3 text-xs text-muted-foreground">Publicação/atualização: {fonte.date}</p><a href={fonte.url} target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-sm font-semibold text-primary underline">Abrir fonte oficial ↗</a></Card>)}
+    </div>
+    <FaqSection items={faq} title="Dúvidas sobre pagamento e nota em Goiás" />
+    <RelatedLinks groups={[{ title: 'Guias e recursos', items: [
+      { title: 'Integração entre pagamento e nota em Goiás', href: '/guias/integracao-pagamento-nota-fiscal-goias' },
+      { title: 'ECONF e pagamento posterior', href: '/guias/econf-pagamento-posterior-nota' },
+      { title: 'TEF e maquininha', href: '/recursos/tef-e-maquininha' },
+      { title: 'Planos e adicionais', href: '/precos' },
+    ] }]} />
+  </section>
+</BaseLayout>
