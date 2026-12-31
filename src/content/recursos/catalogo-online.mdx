@@ -1,7 +1,7 @@
 ---
 title: "Catálogo online"
-description: "Vitrine digital da loja com produtos, página de detalhes, sacola e finalização de pedidos, ligada ao cadastro da Lojiva."
-updatedAt: 2026-12-30
+description: "Vitrine digital da loja com produtos, página de detalhes, sacola, finalização de pedidos e pagamento online opcional por Pix ou cartão, ligada ao cadastro da Lojiva."
+updatedAt: 2026-12-31
 relatedFeatures: ["controle-de-estoque", "grade-cor-e-tamanho", "anuncios-shopee-nuvemshop", "preco-por-quantidade"]
 relatedSegments: ["varejo-multicanal", "loja-de-roupas-e-moda"]
 relatedGuides: []
@@ -10,7 +10,7 @@ faq:
   - question: "A Lojiva tem catálogo online com sacola?"
     answer: "Sim. O cliente navega pelos produtos, escolhe as variações disponíveis, adiciona itens à sacola e finaliza o pedido no próprio catálogo."
   - question: "O cliente paga no catálogo?"
-    answer: "Não. O catálogo registra o pedido; depois, a loja entra em contato pelo WhatsApp para concluir o pagamento."
+    answer: "Pode pagar, se a loja ligar o pagamento online nas configurações do catálogo e tiver recebedor ativo na Lojiva. Nesse caso, o cliente escolhe na finalização entre Pagar agora, por Pix ou cartão com parcelas, e Combinar com a loja. Com o pagamento online desligado, o catálogo registra o pedido e a loja combina o pagamento depois, pelo WhatsApp."
   - question: "É possível compartilhar um produto ou uma categoria?"
     answer: "Sim. Produtos e categorias têm links próprios. A prévia do link pode mostrar imagem, título e descrição nos aplicativos que leem essas informações, como o WhatsApp."
   - question: "O catálogo calcula frete?"
@@ -37,9 +37,16 @@ A loja, os produtos e as categorias têm links próprios. No produto e na catego
 
 ## Sacola, pedido e frete
 
-Na sacola, o cliente confere os itens e avança para a finalização. O catálogo coleta os dados necessários e envia o pedido. Depois, a loja entra em contato pelo WhatsApp para concluir o pagamento; **não há pagamento online no catálogo**.
+Na sacola, o cliente confere os itens e avança para a finalização. O catálogo coleta os dados necessários e envia o pedido.
 
-Se a loja tiver uma integração de frete configurada, o cliente pode informar o CEP na sacola e, para entrega, escolher uma das opções de frete no checkout. O valor da opção escolhida aparece no total. Sem cotação disponível, o frete fica para combinar com a loja. A retirada, quando configurada, continua disponível.
+A loja pode ligar o **pagamento online** nas configurações do catálogo. Ele vem desligado e só pode ser ativado com recebedor ativo na Lojiva. Ligado, o cliente escolhe na finalização entre duas opções:
+
+- **Pagar agora** — paga no próprio catálogo, sem sair da página, por Pix (QR Code e código copia-e-cola) ou cartão de crédito com parcelas;
+- **Combinar com a loja** — envia o pedido e a loja entra em contato pelo WhatsApp para acertar o pagamento, como no fluxo sem pagamento online.
+
+Se o cliente fechar a tela sem pagar, o pedido fica aguardando pagamento e a loja é avisada do pedido novo. Com o pagamento online desligado, todo pedido segue para combinar com a loja.
+
+Se a loja tiver uma integração de frete configurada, o cliente pode informar o CEP na sacola e, para entrega, escolher uma das opções de frete no checkout. O valor da opção escolhida entra no total, inclusive no valor cobrado em **Pagar agora**. Sem cotação disponível, o frete fica para combinar com a loja. A retirada, quando configurada, continua disponível.
 
 ## Aparência e informações da loja
 
@@ -55,4 +62,4 @@ Lojas que querem apresentar seus produtos em uma vitrine própria e receber pedi
 
 ## Limitações
 
-É preciso configurar a loja e publicar os produtos no catálogo. O pagamento é combinado depois do pedido, por contato da loja no WhatsApp. A cotação de frete depende de integração configurada, CEP e dados dos produtos; quando falha, o frete fica a combinar. A prévia de links depende do aplicativo que recebe o link e dos dados disponíveis para a loja, produto ou categoria.
+É preciso configurar a loja e publicar os produtos no catálogo. O pagamento online depende de recebedor ativo na Lojiva; sem ele, o catálogo funciona só com pedidos para combinar com a loja. No catálogo, o total é pago de uma vez, por um único meio: não é possível dividir a compra em dois pagamentos, e o catálogo não oferece boleto. A cotação de frete depende de integração configurada, CEP e dados dos produtos; quando falha, o frete fica a combinar. A prévia de links depende do aplicativo que recebe o link e dos dados disponíveis para a loja, produto ou categoria.
